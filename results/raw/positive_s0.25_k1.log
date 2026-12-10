@@ -1,0 +1,22 @@
+=== Sat Nov  7 10:06:21 2026 stage=positive cohort (14 dated, eligible): ['0007', '0022', '0025', '0032', '0036', '0037', '0047', '0050', '0053', '0120', '0124', '0155', '0176', '0178']  maps=v2-winsor3
+   syn0.25 0007: dt=83d  mass A=473.7  B_syn=570.1  (real B 664.6)
+   syn0.25 0032: dt=233d  mass A=316.0  B_syn=587.6  (real B 208.6)
+   syn0.25 0036: dt=47d  mass A=28.9  B_syn=33.5  (real B 87.2)
+   syn0.25 0047: dt=203d  mass A=466.1  B_syn=726.3  (real B 694.4)
+   syn0.25 0124: dt=76d  mass A=555.2  B_syn=696.1  (real B 1194.1)
+   syn0.25 0155: dt=186d  mass A=203.8  B_syn=350.9  (real B 398.1)
+   [full_k1] ridge (curvature, kappa=1.0) speed=6.06 growth=1.99 | outer 0 th=[-3.552, 0.018, 0.009, -0.006, 0.011] b/yr=[0.927, 0.062, -0.134] (unpenalised th=[-3.562, 0.086, 0.037, -0.018, 0.023] b/yr=[1.111, 0.378, -0.513])
+   [full_k1] outer 1: th=[-3.25, 0.011, -0.004, -0.015, 0.003] b/yr=[0.982, 0.052, -0.054] lam=(10.3,2.04) step=3.02e-01 mean V/V0=0.2590 inner ok 6/6
+   [full_k1] outer 2: th=[-3.164, 0.008, -0.008, -0.017, -0.001] b/yr=[0.974, 0.049, -0.013] lam=(11.9,2.04) step=8.59e-02 mean V/V0=0.1901 inner ok 6/6
+   [full_k1] outer 3: th=[-3.134, 0.007, -0.009, -0.018, -0.003] b/yr=[0.972, 0.048, 0.003] lam=(12.5,2.03) step=2.98e-02 mean V/V0=0.1828 inner ok 6/6
+   [full_k1] outer 4: th=[-3.123, 0.006, -0.009, -0.018, -0.004] b/yr=[0.971, 0.048, 0.009] lam=(12.8,2.03) step=1.11e-02 mean V/V0=0.1823 inner ok 6/6
+
+   STRENGTH 0.25 kappa 1.0: lambda=[12.757785442476436, 2.033541528958537]  converged=True
+      speed  log_base_speed planted -3.219  recovered -3.123
+      speed            free planted +0.125  recovered +0.006  ratio 0.05
+      speed             cbv planted +0.000  recovered -0.009
+      speed            infl planted +0.000  recovered -0.018
+      speed     free_x_infl planted +0.000  recovered -0.004
+      growth           base planted +1.000/yr recovered +0.971/yr  ratio 0.97
+      growth         supply planted +0.250/yr recovered +0.048/yr  ratio 0.19
+      growth           leak planted +0.000/yr recovered +0.009/yr

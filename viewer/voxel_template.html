@@ -1,0 +1,249 @@
+<title>Combined UOT Voxels</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Imaging-workstation layout: the measured scan held large on the left, a 2x2 of model outputs beside it, one shared clock. Single dark look, chosen so density reads as light on black. */
+:root{
+  --bg:#0e1216; --panel:#151b21; --line:#2a333c; --fg:#e7ecf0; --muted:#98a5b1;
+  --accent:#f0a24a; --chip:#1d252d;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--sans);padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1500px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1{font-size:22px;font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:15px;font-weight:600;margin:0 0 8px}
+.lede{margin:4px 0 0;color:var(--muted);max-width:78ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:500 13px var(--mono);color:var(--fg);background:var(--chip);border:1px solid var(--line);border-radius:3px;padding:5px 9px;cursor:pointer}
+.chips button small{font:inherit;color:var(--muted);margin-left:4px}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#17120b}
+.chips button[aria-pressed="true"] small{color:#17120b}
+.clock{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px 16px;align-items:center}
+#day{font:500 20px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#play,#reset{font:500 13px var(--sans);color:var(--fg);background:var(--chip);border:1px solid var(--line);border-radius:3px;padding:6px 12px;cursor:pointer;min-width:66px}
+.track{position:relative;min-width:0}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0;display:block}
+.ticks{position:relative;height:8px;margin:2px 8px 0}
+.ticks i{position:absolute;top:0;width:2px;height:8px;margin-left:-1px;background:var(--accent)}
+.scans{grid-column:1/-1;align-items:center}
+.scans span{color:var(--muted);font-size:13px}
+.stage{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+.panel{position:relative;background:var(--panel);border:1px solid var(--line);margin:0;height:clamp(240px,36vh,400px);min-width:0;overflow:hidden}
+.panel.meas{grid-row:1/3;height:auto;min-height:clamp(488px,72vh,808px)}
+.panel canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.panel canvas:active{cursor:grabbing}
+.cap,.foot{position:absolute;left:10px;right:10px;pointer-events:none;text-shadow:0 1px 3px #000}
+.cap{top:8px;font-weight:600}
+.foot{bottom:8px;font:400 12.5px var(--mono);color:var(--fg);font-variant-numeric:tabular-nums}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr) auto;gap:10px 22px;align-items:end}
+.tools label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);min-width:0}
+.tools output{color:var(--fg);font:400 13px var(--mono)}
+.bar{height:12px;border:1px solid var(--line);background:linear-gradient(90deg,#6b3418,#c9702a 50%,#ffe9b8)}
+.barl{display:flex;justify-content:space-between;font:400 12.5px var(--mono);color:var(--fg);margin-top:3px}
+.legend{font-size:13px;color:var(--muted)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 12px 6px 0;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-weight:500;color:var(--muted)}
+td{font-family:var(--mono);font-size:13px}
+.notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.notes ul{margin:0;padding-left:18px;color:var(--muted);display:flex;flex-direction:column;gap:6px;max-width:72ch}
+.notes strong{color:var(--fg);font-weight:500}
+#flag{color:var(--accent);margin:6px 0 0;font-size:13px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:860px){
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .panel,.panel.meas{grid-row:auto;height:300px;min-height:0}
+  .tools,.notes{grid-template-columns:minmax(0,1fr)}
+  .clock{grid-template-columns:auto auto}
+  .track{grid-column:1/-1}
+}
+</style>
+<div class="wrap">
+  <header>
+    <h1>Combined UOT: predicted and interpolated tumour between scans</h1>
+    <p class="lede">14 UCSD-PTGBM patients on the 3&nbsp;mm grid. Each patient was held out when the rule weights were learned. Drag any view to rotate all five together. Scroll over a view to zoom.</p>
+  </header>
+  <div class="chips" id="chips" role="group" aria-label="Patient"></div>
+  <div class="clock">
+    <div id="day" aria-live="polite"></div>
+    <button id="play" type="button">Play</button>
+    <div class="track">
+      <input id="t" type="range" min="0" max="16" step="1" value="0" aria-label="Time between first and last scan">
+      <div class="ticks" id="ticks" aria-hidden="true"></div>
+    </div>
+    <div class="scans chips" id="scans"></div>
+  </div>
+  <div class="stage" id="stage">
+    <figure class="panel meas"><canvas data-v="measured"></canvas><figcaption class="cap">Measured scan</figcaption><div class="foot" data-f="measured"></div></figure>
+    <figure class="panel"><canvas data-v="fwd_rules"></canvas><figcaption class="cap">Forward from first scan, with rules</figcaption><div class="foot" data-f="fwd_rules"></div></figure>
+    <figure class="panel"><canvas data-v="fwd_none"></canvas><figcaption class="cap">Forward from first scan, without rules</figcaption><div class="foot" data-f="fwd_none"></div></figure>
+    <figure class="panel"><canvas data-v="uot_rules"></canvas><figcaption class="cap">UOT first to last scan, with rules</figcaption><div class="foot" data-f="uot_rules"></div></figure>
+    <figure class="panel"><canvas data-v="uot_none"></canvas><figcaption class="cap">UOT first to last scan, without rules</figcaption><div class="foot" data-f="uot_none"></div></figure>
+  </div>
+  <div class="tools">
+    <label for="thr"><span>Hide voxels below <output id="thrv"></output></span><input id="thr" type="range" min="1" max="200" step="1" value="26"></label>
+    <label for="cut"><span>Cut away the top: <output id="cutv"></output></span><input id="cut" type="range" min="0" max="100" step="1" value="100"></label>
+    <div class="legend"><div>Relative cell density (same scale in all views)</div><div class="bar"></div><div class="barl"><span>0</span><span id="vmax"></span></div></div>
+    <button id="reset" type="button">Reset view</button>
+  </div>
+  <section>
+    <h2>Scores for this patient</h2>
+    <div class="tw"><table id="tbl"></table></div>
+    <p id="flag" hidden></p>
+  </section>
+  <section class="notes">
+    <div><h2>What each view is</h2><ul>
+      <li><strong>Forward, with rules:</strong> the first scan pushed forward with speed set by free water, CBV, infiltration and free water × infiltration, and growth set by supply and leak. Weights come from the other half of the cohort. It never sees a later scan.</li>
+      <li><strong>Forward, without rules:</strong> the same push with one base outward speed and one base growth rate, also learned on the other half.</li>
+      <li><strong>UOT, with rules:</strong> the transport solved between the first and last scan, guided by the same frozen rule weights.</li>
+      <li><strong>UOT, without rules:</strong> plain Wasserstein–Fisher–Rao transport between the two scans, with no rule at all.</li>
+    </ul></div>
+    <div><h2>How to read it</h2><ul>
+      <li><strong>UOT knows the last scan.</strong> Its final frame equals that scan by construction, so only its middle-scan frames are a test. The forward models are predictions at every time.</li>
+      <li><strong>UOT time is linear:</strong> a scan at day <em>d</em> of <em>T</em> is compared with the path at <em>t</em> = <em>d</em>/<em>T</em>.</li>
+      <li><strong>Scores are rel L1 · Dice95.</strong> Lower rel L1 is better. Higher Dice is better. “No change” keeps the first scan as the prediction.</li>
+      <li><strong>All models are confined to a region built from the first and last scans,</strong> so even the forward models get a rough footprint of the last scan.</li>
+    </ul></div>
+  </section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>const DATA=/*__DATA__*/;</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const stops=[[0,[.42,.204,.094]],[.5,[.788,.439,.165]],[1,[1,.914,.722]]];
+const LUT=new Float32Array(768);
+for(let i=0;i<256;i++){const x=i/255;const k=x<.5?0:1;const a=stops[k],b=stops[k+1];const u=(x-a[0])/(b[0]-a[0]);for(let c=0;c<3;c++)LUT[i*3+c]=a[1][c]+(b[1][c]-a[1][c])*u;}
+function bytes(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+function decode(p){if(p._ok)return p;p.ijk=bytes(p.ijk);p.measured=bytes(p.measured);for(const k in p.sources)p.sources[k]=bytes(p.sources[k]);
+  const n=p.nvox,h=p.h,cx=(p.dims[0]-1)/2,cy=(p.dims[1]-1)/2,cz=(p.dims[2]-1)/2;p.pos=new Float32Array(n*3);
+  for(let i=0;i<n;i++){p.pos[i*3]=(p.ijk[i*3]-cx)*h;p.pos[i*3+1]=(p.ijk[i*3+2]-cz)*h;p.pos[i*3+2]=-(p.ijk[i*3+1]-cy)*h;}
+  p._ok=true;return p;}
+
+const stage=$("#stage");
+if(!window.THREE){stage.textContent="The 3D library did not load. Check the connection and reload the page.";return;}
+const cam={theta:.7,phi:1.15,r:200,base:200};
+const views=[];let cur=null,fr=0,timer=null,dirty=true;
+try{
+  document.querySelectorAll("canvas[data-v]").forEach(c=>{
+    const renderer=new THREE.WebGLRenderer({canvas:c,antialias:true});
+    renderer.setClearColor(0x151b21,1);renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+    const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(35,1,1,4000);
+    scene.add(new THREE.AmbientLight(0xffffff,.62));
+    const l=new THREE.DirectionalLight(0xffffff,.55);l.position.set(1,2,1.4);scene.add(l);
+    const l2=new THREE.DirectionalLight(0xffffff,.2);l2.position.set(-1.2,-.6,-1);scene.add(l2);
+    const v={key:c.dataset.v,c,renderer,scene,camera,mesh:null,box:null};views.push(v);
+    new ResizeObserver(()=>{const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();dirty=true;}).observe(c.parentElement);
+    let px=null,py=null;
+    c.addEventListener("pointerdown",e=>{px=e.clientX;py=e.clientY;try{c.setPointerCapture(e.pointerId);}catch(_){}});
+    c.addEventListener("pointermove",e=>{if(px===null)return;cam.theta-=(e.clientX-px)*.009;cam.phi=Math.max(.08,Math.min(3.06,cam.phi-(e.clientY-py)*.009));px=e.clientX;py=e.clientY;dirty=true;});
+    ["pointerup","pointercancel"].forEach(n=>c.addEventListener(n,()=>{px=null;}));
+    c.addEventListener("wheel",e=>{e.preventDefault();cam.r=Math.max(cam.base*.25,Math.min(cam.base*3,cam.r*Math.exp(e.deltaY*.001)));dirty=true;},{passive:false});
+  });
+}catch(err){stage.textContent="This browser could not start WebGL, which the 3D views need.";return;}
+
+const material=new THREE.MeshLambertMaterial({color:0xffffff});
+let geom=null;
+function build(p){
+  if(geom)geom.dispose();
+  geom=new THREE.BoxGeometry(p.h*.94,p.h*.94,p.h*.94);
+  const sx=p.dims[0]*p.h,sy=p.dims[2]*p.h,sz=p.dims[1]*p.h;
+  views.forEach(v=>{
+    if(v.mesh){v.scene.remove(v.mesh);v.mesh.dispose();}
+    if(v.box){v.scene.remove(v.box);v.box.geometry.dispose();}
+    const m=new THREE.InstancedMesh(geom,material,p.nvox);m.frustumCulled=false;
+    m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(p.nvox*3),3);m.instanceColor.setUsage(THREE.DynamicDrawUsage);
+    const a=m.instanceMatrix.array;for(let i=0;i<p.nvox;i++){a[i*16]=1;a[i*16+5]=1;a[i*16+10]=1;a[i*16+15]=1;}
+    v.mesh=m;v.scene.add(m);
+    v.box=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(sx,sy,sz)),new THREE.LineBasicMaterial({color:0x4a5661}));v.scene.add(v.box);
+  });
+  cam.base=Math.sqrt(sx*sx+sy*sy+sz*sz)*2.0;cam.r=cam.base;
+}
+function scanIdx(){let s=0;cur.scans.forEach((x,i)=>{if(x.frame<=fr)s=i;});return s;}
+function fill(){
+  const thr=+$("#thr").value,cutK=Math.round(+$("#cut").value/100*cur.dims[2]),n=cur.nvox,s=scanIdx();
+  views.forEach(v=>{
+    const src=v.key==="measured"?cur.measured:cur.sources[v.key],off=(v.key==="measured"?s:fr)*n;
+    const ma=v.mesh.instanceMatrix.array,ca=v.mesh.instanceColor.array;let c=0;
+    for(let i=0;i<n;i++){const q=src[off+i];if(q<thr||cur.ijk[i*3+2]>=cutK)continue;
+      ma[c*16+12]=cur.pos[i*3];ma[c*16+13]=cur.pos[i*3+1];ma[c*16+14]=cur.pos[i*3+2];
+      ca[c*3]=LUT[q*3];ca[c*3+1]=LUT[q*3+1];ca[c*3+2]=LUT[q*3+2];c++;}
+    v.mesh.count=c;v.mesh.instanceMatrix.needsUpdate=true;v.mesh.instanceColor.needsUpdate=true;
+  });
+  dirty=true;
+}
+function f3(x){return x==null?"–":x.toFixed(3);}
+function label(s){return s.kind==="A"?"first scan":s.kind==="B"?"last scan":"middle scan";}
+function text(){
+  const d=cur.days[fr],T=cur.days[cur.days.length-1];
+  $("#day").textContent="Day "+Math.round(d)+" of "+Math.round(T);
+  const at=cur.scans.find(s=>s.frame===fr),last=cur.scans[scanIdx()];
+  document.querySelectorAll(".foot").forEach(el=>{
+    const k=el.dataset.f;let t;
+    if(k==="measured")t=at?"Visit "+at.visit+", "+label(at)+", day "+Math.round(at.day):"No scan on this day. Showing visit "+last.visit+" (day "+Math.round(last.day)+").";
+    else if(fr===0)t="Starts from the first scan";
+    else if(at&&at.kind==="B"&&k.startsWith("uot"))t="Equals the last scan by construction";
+    else if(at&&at.scores[k])t="rel L1 "+f3(at.scores[k].rel_L1)+" · Dice "+f3(at.scores[k].dice);
+    else if(at)t="This scan has no tumour mass to score";
+    else t="Between scans, nothing measured to compare";
+    el.textContent=t;
+  });
+  $("#t").setAttribute("aria-valuetext",$("#day").textContent);
+  document.querySelectorAll("#scans button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.f===fr)));
+}
+function setFrame(f){fr=Math.max(0,Math.min(cur.days.length-1,f));$("#t").value=fr;fill();text();}
+function table(){
+  const cols=[["B=A","No change"],["fwd_rules","Forward, rules"],["fwd_none","Forward, no rules"],["uot_rules","UOT, rules"],["uot_none","UOT, no rules"]];
+  let h="<thead><tr><th>Scan (rel L1 · Dice)</th>"+cols.map(c=>"<th>"+c[1]+"</th>").join("")+"</tr></thead><tbody>";
+  cur.scans.filter(s=>s.kind!=="A").forEach(s=>{
+    h+="<tr><td>v"+s.visit+", day "+Math.round(s.day)+(s.kind==="B"?" (last)":"")+"</td>";
+    cols.forEach(c=>{const sc=s.scores[c[0]];
+      h+="<td>"+(s.kind==="B"&&c[0].startsWith("uot")?"by construction":sc?sc.rel_L1.toFixed(2)+" · "+sc.dice.toFixed(2):"no mass")+"</td>";});
+    h+="</tr>";
+  });
+  $("#tbl").innerHTML=h+"</tbody>";
+  const fl=[];
+  if(!cur.full_converged)fl.push("rule weights");
+  if(!cur.outward_converged)fl.push("no-rules weights");
+  if(!cur.uot_rules_converged)fl.push("this patient's UOT-with-rules solve");
+  const e=$("#flag");e.hidden=!fl.length;e.textContent=fl.length?"Not fully converged for this patient: "+fl.join(", ")+".":"";
+}
+function select(id,keepHash){
+  stop();
+  cur=decode(DATA.patients.find(p=>p.id===id));build(cur);
+  $("#t").max=cur.days.length-1;
+  document.querySelectorAll("#chips button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.p===id)));
+  $("#vmax").textContent="≥ "+cur.vmax.toFixed(2);
+  $("#ticks").innerHTML=cur.scans.map(s=>'<i style="left:'+(s.frame/(cur.days.length-1)*100)+'%"></i>').join("");
+  const sc=$("#scans");sc.innerHTML="<span>Jump to scan:</span>";
+  cur.scans.forEach(s=>{const b=document.createElement("button");b.type="button";b.dataset.f=s.frame;b.textContent="v"+s.visit+" · day "+Math.round(s.day);b.onclick=()=>{stop();setFrame(s.frame);};sc.appendChild(b);});
+  table();thrLabel();cutLabel();
+  const mid=cur.scans.find(s=>s.kind==="mid");
+  setFrame(mid?mid.frame:Math.floor((cur.days.length-1)/2));
+  if(!keepHash){try{location.hash="p"+id;}catch(_){}}
+}
+function thrLabel(){$("#thrv").textContent=(+$("#thr").value/255*cur.vmax).toFixed(2);}
+function cutLabel(){const k=Math.round(+$("#cut").value/100*cur.dims[2]);$("#cutv").textContent=k>=cur.dims[2]?"nothing cut":((cur.dims[2]-k)*cur.h)+" mm removed";}
+function stop(){if(timer){clearInterval(timer);timer=null;$("#play").textContent="Play";}}
+$("#play").onclick=()=>{if(timer){stop();return;}if(fr>=cur.days.length-1)setFrame(0);$("#play").textContent="Pause";timer=setInterval(()=>{if(fr>=cur.days.length-1){stop();return;}setFrame(fr+1);},380);};
+$("#t").oninput=e=>{stop();setFrame(+e.target.value);};
+$("#thr").oninput=()=>{thrLabel();fill();};
+$("#cut").oninput=()=>{cutLabel();fill();};
+$("#reset").onclick=()=>{cam.theta=.7;cam.phi=1.15;cam.r=cam.base;dirty=true;};
+const chips=$("#chips");
+DATA.patients.forEach(p=>{const b=document.createElement("button");b.type="button";b.dataset.p=p.id;const m=p.scans.filter(s=>s.kind==="mid").length;b.innerHTML=p.id+(m?"<small>+"+m+"</small>":"");b.title=m?m+" scan(s) between first and last":"First and last scan only";b.onclick=()=>select(p.id);chips.appendChild(b);});
+function loop(){
+  if(dirty&&cur){dirty=false;views.forEach(v=>{
+    const c=v.camera;c.position.set(cam.r*Math.sin(cam.phi)*Math.sin(cam.theta),cam.r*Math.cos(cam.phi),cam.r*Math.sin(cam.phi)*Math.cos(cam.theta));c.lookAt(0,0,0);v.renderer.render(v.scene,c);});}
+  requestAnimationFrame(loop);
+}
+const h=location.hash.slice(2),start=DATA.patients.find(p=>p.id===h)||DATA.patients.find(p=>p.scans.some(s=>s.kind==="mid"));
+select(start.id,true);loop();
+addEventListener("hashchange",()=>{const i=location.hash.slice(2);if(DATA.patients.some(p=>p.id===i)&&(!cur||cur.id!==i))select(i,true);});
+})();
+</script>

@@ -1,0 +1,209 @@
+=== Sat Nov  7 22:42:40 2026 stage=real cohort (14 dated, eligible): ['0007', '0022', '0025', '0032', '0036', '0037', '0047', '0050', '0053', '0120', '0124', '0155', '0176', '0178']  maps=v2-winsor3
+   stratified split (seed 20261107): half1=['0032', '0036', '0037', '0053', '0120', '0124', '0176']  half2=['0007', '0022', '0025', '0047', '0050', '0155', '0178']  (3+-visit patients: ['0032', '0037', '0053'] | ['0025', '0050'])
+   fold 0 test half ['0007', '0022', '0025', '0047', '0050', '0155', '0178']: 3 middle frames, 3 with tumour mass, 2 with mass inside the A-B range (0025 v02, 0050 v02, 0050 v03)
+   fold 1 test half ['0032', '0036', '0037', '0053', '0120', '0124', '0176']: 4 middle frames, 4 with tumour mass, 0 with mass inside the A-B range (0032 v02, 0032 v03, 0037 v02, 0053 v02)
+   DONE fold 0 outward: th=[-3.869] b/yr=[0.29] converged=True
+   [real_f1 outward] ridge (curvature, kappa=0.1) speed=0 growth=0 | outer 0 th=[-5.626] b/yr=[-0.109] (unpenalised th=[-5.626] b/yr=[-0.109])
+   [real_f0 shuffled] ridge (curvature, kappa=0.1) speed=0.0533 growth=0.0939 | outer 0 th=[-4.519, 0.042, -0.029, -0.022, 0.04] b/yr=[0.274, -0.022, 0.059] (unpenalised th=[-4.52, 0.057, -0.037, -0.027, 0.056] b/yr=[0.274, -0.027, 0.071])
+   [real_f1 rotated] ridge (curvature, kappa=0.1) speed=0.0144 growth=0.197 | outer 0 th=[-5.499, -0.503, 0.526, -0.267, -0.068] b/yr=[-0.038, 0.443, -0.159] (unpenalised th=[-5.724, -0.845, 0.686, -0.673, -0.548] b/yr=[-0.018, 0.54, -0.227])
+   [real_f1 shuffled] ridge (curvature, kappa=0.1) speed=0.016 growth=0.208 | outer 0 th=[-5.625, 0.027, 0.005, -0.011, 0.024] b/yr=[-0.109, -0.004, 0.017] (unpenalised th=[-5.626, 0.035, 0.006, -0.014, 0.033] b/yr=[-0.109, -0.005, 0.02])
+   [real_f0 rotated] ridge (curvature, kappa=0.1) speed=0.0451 growth=0.11 | outer 0 th=[-4.5, 0.011, -0.144, -0.092, -0.329] b/yr=[0.331, 0.533, -0.203] (unpenalised th=[-4.573, -0.014, -0.209, -0.113, -0.553] b/yr=[0.348, 0.731, -0.267])
+   [real_f1 full] ridge (curvature, kappa=0.1) speed=0.0319 growth=0.227 | outer 0 th=[-5.405, 0.074, -0.104, -0.269, -0.267] b/yr=[0.205, 0.593, -0.262] (unpenalised th=[-5.399, -0.327, -0.182, -0.716, -0.749] b/yr=[0.351, 0.823, -0.445])
+   [real_f0 full] outer 2: th=[-3.822, 0.025, -0.388, -0.563, 0.004] b/yr=[1.421, -0.082, -1.548] lam=(0.0983,0.101) step=2.52e-01 mean V/V0=0.8096 inner ok 6/7
+   [real_f0 full] outer 3: th=[-3.796, 0.034, -0.425, -0.58, -0.032] b/yr=[1.571, -0.057, -1.706] lam=(0.112,0.0997) step=1.58e-01 mean V/V0=0.7899 inner ok 7/7
+   [real_f0 full] outer 4: th=[-3.792, 0.053, -0.447, -0.579, -0.061] b/yr=[1.666, -0.042, -1.807] lam=(0.125,0.0992) step=1.00e-01 mean V/V0=0.7791 inner ok 7/7
+   [real_f0 shuffled] outer 1: th=[-4.117, 0.058, -0.041, -0.023, 0.048] b/yr=[0.316, -0.138, 0.334] lam=(0.1,0.0911) step=4.02e-01 mean V/V0=0.9757 inner ok 3/7
+   [real_f0 full] outer 5: th=[-3.796, 0.077, -0.458, -0.567, -0.084] b/yr=[1.725, -0.033, -1.87] lam=(0.139,0.0988) step=6.36e-02 mean V/V0=0.7729 inner ok 7/7
+   [real_f0 full] outer 6: th=[-3.803, 0.103, -0.461, -0.552, -0.1] b/yr=[1.761, -0.028, -1.91] lam=(0.153,0.0986) step=4.03e-02 mean V/V0=0.7695 inner ok 7/7
+   [real_f0 full] outer 7: th=[-3.811, 0.128, -0.46, -0.536, -0.113] b/yr=[1.784, -0.027, -1.936] lam=(0.166,0.0984) step=2.60e-02 mean V/V0=0.7675 inner ok 7/7
+   [real_f1 rotated] outer 1: th=[-5.135, -0.58, 0.587, -0.383, -0.055] b/yr=[0.058, 0.763, -0.295] lam=(0.0264,0.193) step=3.64e-01 mean V/V0=0.9526 inner ok 2/7
+   [real_f1 outward] outer 1: th=[-5.118] b/yr=[-0.108] lam=(0,0) step=5.08e-01 mean V/V0=1.0202 inner ok 2/7
+   [real_f0 rotated] outer 1: th=[-4.114, 0.015, -0.15, -0.09, -0.347] b/yr=[0.315, 0.837, -0.165] lam=(0.0868,0.109) step=3.85e-01 mean V/V0=0.9407 inner ok 3/7
+   [real_f1 shuffled] outer 1: th=[-5.121, 0.024, 0.001, -0.009, 0.031] b/yr=[-0.084, -0.055, 0.226] lam=(0.0336,0.199) step=5.05e-01 mean V/V0=1.0195 inner ok 2/7
+   [real_f1 full] outer 1: th=[-5.038, 0.172, -0.14, -0.389, -0.252] b/yr=[0.438, 0.912, -0.468] lam=(0.0547,0.232) step=3.66e-01 mean V/V0=0.9284 inner ok 2/7
+   [real_f0 shuffled] outer 2: th=[-3.989, 0.068, -0.05, -0.0, 0.06] b/yr=[0.464, -0.406, 0.943] lam=(0.122,0.0924) step=6.09e-01 mean V/V0=0.9484 inner ok 5/7
+   [real_f0 rotated] outer 2: th=[-3.932, 0.027, -0.128, -0.066, -0.347] b/yr=[0.276, 1.022, -0.068] lam=(0.125,0.109) step=1.85e-01 mean V/V0=0.9169 inner ok 6/7
+   [real_f0 shuffled] outer 3: th=[-3.961, 0.052, -0.04, 0.025, 0.061] b/yr=[0.589, -0.704, 1.538] lam=(0.124,0.0989) step=5.95e-01 mean V/V0=0.8598 inner ok 6/7
+   DONE fold 0 full: th=[-3.811, 0.128, -0.46, -0.536, -0.113] b/yr=[1.784, -0.027, -1.936] converged=True
+   [real_f0 rotated] outer 3: th=[-3.819, 0.038, -0.1, -0.042, -0.337] b/yr=[0.236, 1.142, 0.037] lam=(0.159,0.108) step=1.20e-01 mean V/V0=0.9022 inner ok 6/7
+   [real_f1 rotated] outer 2: th=[-5.005, -0.611, 0.605, -0.464, -0.003] b/yr=[0.133, 0.955, -0.399] lam=(0.033,0.194) step=1.92e-01 mean V/V0=0.9221 inner ok 4/7
+   [real_f1 outward] outer 2: th=[-4.841] b/yr=[-0.099] lam=(0,0) step=2.77e-01 mean V/V0=1.0244 inner ok 5/7
+   [real_f0 rotated] outer 4: th=[-3.738, 0.047, -0.073, -0.023, -0.323] b/yr=[0.202, 1.224, 0.135] lam=(0.187,0.106) step=9.79e-02 mean V/V0=0.8929 inner ok 6/7
+   [real_f1 shuffled] outer 2: th=[-4.978, 0.02, -0.0, -0.009, 0.036] b/yr=[0.055, -0.233, 0.895] lam=(0.0413,0.23) step=6.69e-01 mean V/V0=0.9852 inner ok 3/7
+   [real_f0 rotated] outer 5: th=[-3.674, 0.053, -0.049, -0.009, -0.309] b/yr=[0.173, 1.284, 0.223] lam=(0.211,0.105) step=8.78e-02 mean V/V0=0.8863 inner ok 7/7
+   [real_f0 shuffled] outer 4: th=[-3.948, 0.03, -0.023, 0.043, 0.054] b/yr=[0.66, -0.95, 1.951] lam=(0.123,0.102) step=4.13e-01 mean V/V0=0.7650 inner ok 7/7
+   [real_f0 rotated] outer 6: th=[-3.624, 0.056, -0.029, 0.001, -0.296] b/yr=[0.15, 1.329, 0.3] lam=(0.232,0.104) step=7.74e-02 mean V/V0=0.8814 inner ok 7/7
+   [real_f0 shuffled] outer 5: th=[-3.931, 0.013, -0.009, 0.054, 0.045] b/yr=[0.707, -1.144, 2.219] lam=(0.123,0.102) step=2.68e-01 mean V/V0=0.7021 inner ok 7/7
+   [real_f1 full] outer 2: th=[-4.919, 0.25, -0.161, -0.451, -0.208] b/yr=[0.574, 1.073, -0.616] lam=(0.0772,0.232) step=1.61e-01 mean V/V0=0.8936 inner ok 4/7
+   [real_f0 shuffled] outer 6: th=[-3.91, 0.003, 0.002, 0.061, 0.036] b/yr=[0.742, -1.297, 2.389] lam=(0.125,0.101) step=1.70e-01 mean V/V0=0.6636 inner ok 7/7
+   [real_f0 shuffled] outer 7: th=[-3.888, -0.004, 0.01, 0.066, 0.028] b/yr=[0.768, -1.422, 2.495] lam=(0.128,0.101) step=1.25e-01 mean V/V0=0.6387 inner ok 7/7
+   [real_f0 rotated] outer 7: th=[-3.586, 0.06, -0.014, 0.007, -0.286] b/yr=[0.126, 1.364, 0.366] lam=(0.249,0.103) step=6.63e-02 mean V/V0=0.8820 inner ok 6/7
+   [real_f0 shuffled] outer 8: th=[-3.867, -0.008, 0.016, 0.069, 0.021] b/yr=[0.789, -1.525, 2.557] lam=(0.132,0.101) step=1.03e-01 mean V/V0=0.6227 inner ok 7/7
+   [real_f0 shuffled] outer 9: th=[-3.849, -0.01, 0.02, 0.071, 0.017] b/yr=[0.807, -1.613, 2.588] lam=(0.136,0.101) step=8.77e-02 mean V/V0=0.6125 inner ok 7/7
+   [real_f0 rotated] outer 8: th=[-3.553, 0.062, -0.001, 0.012, -0.277] b/yr=[0.111, 1.393, 0.424] lam=(0.264,0.102) step=5.78e-02 mean V/V0=0.8792 inner ok 7/7
+   [real_f0 shuffled] outer 10: th=[-3.833, -0.011, 0.024, 0.073, 0.014] b/yr=[0.822, -1.688, 2.598] lam=(0.14,0.101) step=7.56e-02 mean V/V0=0.6054 inner ok 7/7
+   [real_f0 shuffled] outer 11: th=[-3.82, -0.012, 0.026, 0.074, 0.012] b/yr=[0.835, -1.754, 2.594] lam=(0.143,0.101) step=6.61e-02 mean V/V0=0.6006 inner ok 7/7
+   [real_f0 rotated] outer 9: th=[-3.525, 0.063, 0.009, 0.016, -0.269] b/yr=[0.099, 1.416, 0.475] lam=(0.277,0.102) step=5.12e-02 mean V/V0=0.8769 inner ok 7/7
+   [real_f0 shuffled] outer 12: th=[-3.809, -0.012, 0.028, 0.075, 0.011] b/yr=[0.847, -1.813, 2.581] lam=(0.146,0.101) step=5.88e-02 mean V/V0=0.5976 inner ok 7/7
+   [real_f0 rotated] outer 10: th=[-3.499, 0.063, 0.018, 0.018, -0.262] b/yr=[0.089, 1.437, 0.521] lam=(0.289,0.101) step=4.54e-02 mean V/V0=0.8749 inner ok 7/7
+   [real_f0 rotated] outer 11: th=[-3.477, 0.063, 0.024, 0.02, -0.255] b/yr=[0.08, 1.454, 0.561] lam=(0.3,0.101) step=4.05e-02 mean V/V0=0.8732 inner ok 7/7
+   [real_f0 rotated] outer 12: th=[-3.457, 0.062, 0.03, 0.021, -0.25] b/yr=[0.073, 1.468, 0.597] lam=(0.309,0.1) step=3.63e-02 mean V/V0=0.8717 inner ok 7/7
+   [real_f1 rotated] outer 3: th=[-4.929, -0.613, 0.594, -0.515, 0.079] b/yr=[0.191, 1.066, -0.48] lam=(0.0383,0.196) step=1.11e-01 mean V/V0=0.9021 inner ok 6/7
+   [real_f1 outward] outer 3: th=[-4.677] b/yr=[-0.093] lam=(0,0) step=1.63e-01 mean V/V0=1.0239 inner ok 6/7
+   [real_f1 rotated] outer 4: th=[-4.878, -0.611, 0.573, -0.544, 0.143] b/yr=[0.227, 1.124, -0.538] lam=(0.043,0.197) step=6.48e-02 mean V/V0=0.8898 inner ok 7/7
+   [real_f1 shuffled] outer 3: th=[-5.02, 0.024, 0.009, -0.026, 0.042] b/yr=[0.106, -0.37, 1.367] lam=(0.0367,0.267) step=4.73e-01 mean V/V0=0.7745 inner ok 5/7
+   [real_f1 rotated] outer 5: th=[-4.844, -0.61, 0.548, -0.557, 0.19] b/yr=[0.249, 1.152, -0.576] lam=(0.0466,0.199) step=4.66e-02 mean V/V0=0.8839 inner ok 7/7
+   [real_f1 full] outer 3: th=[-4.879, 0.299, -0.18, -0.472, -0.181] b/yr=[0.657, 1.154, -0.719] lam=(0.0971,0.232) step=1.02e-01 mean V/V0=0.8723 inner ok 6/7
+   [real_f1 full] outer 4: th=[-4.871, 0.327, -0.197, -0.474, -0.168] b/yr=[0.704, 1.193, -0.784] lam=(0.112,0.232) step=6.59e-02 mean V/V0=0.8601 inner ok 7/7
+   [real_f1 rotated] outer 6: th=[-4.839, -0.619, 0.539, -0.565, 0.209] b/yr=[0.255, 1.165, -0.598] lam=(0.0474,0.198) step=2.19e-02 mean V/V0=0.8845 inner ok 6/7
+   [real_f1 full] outer 5: th=[-4.878, 0.344, -0.211, -0.47, -0.163] b/yr=[0.731, 1.212, -0.826] lam=(0.121,0.232) step=4.14e-02 mean V/V0=0.8536 inner ok 7/7
+   [real_f1 full] outer 6: th=[-4.891, 0.355, -0.222, -0.466, -0.161] b/yr=[0.747, 1.22, -0.852] lam=(0.127,0.232) step=2.65e-02 mean V/V0=0.8503 inner ok 7/7
+   [real_f1 full] outer 7: th=[-4.905, 0.363, -0.229, -0.463, -0.161] b/yr=[0.757, 1.224, -0.869] lam=(0.13,0.232) step=1.71e-02 mean V/V0=0.8486 inner ok 7/7
+   DONE fold 0 shuffled: th=[-3.809, -0.012, 0.028, 0.075, 0.011] b/yr=[0.847, -1.813, 2.581] converged=False
+   DONE fold 0 rotated: th=[-3.457, 0.062, 0.03, 0.021, -0.25] b/yr=[0.073, 1.468, 0.597] converged=False
+   [real_f1 rotated] outer 7: th=[-4.838, -0.624, 0.53, -0.569, 0.222] b/yr=[0.26, 1.17, -0.612] lam=(0.0479,0.199) step=1.44e-02 mean V/V0=0.8848 inner ok 7/7
+   [real_f1 outward] outer 4: th=[-4.623] b/yr=[-0.1] lam=(0,0) step=5.47e-02 mean V/V0=1.0308 inner ok 5/7
+   [real_f1 shuffled] outer 4: th=[-5.065, 0.03, 0.019, -0.041, 0.051] b/yr=[0.121, -0.461, 1.645] lam=(0.0326,0.256) step=2.78e-01 mean V/V0=0.6497 inner ok 6/7
+   DONE fold 1 full: th=[-4.905, 0.363, -0.229, -0.463, -0.161] b/yr=[0.757, 1.224, -0.869] converged=True
+   [real_f1 shuffled] outer 5: th=[-5.097, 0.034, 0.028, -0.05, 0.059] b/yr=[0.125, -0.529, 1.821] lam=(0.0301,0.245) step=1.76e-01 mean V/V0=0.5889 inner ok 7/7
+   DONE fold 1 rotated: th=[-4.838, -0.624, 0.53, -0.569, 0.222] b/yr=[0.26, 1.17, -0.612] converged=True
+   [real_f1 shuffled] outer 6: th=[-5.117, 0.036, 0.033, -0.053, 0.064] b/yr=[0.126, -0.584, 1.936] lam=(0.0287,0.238) step=1.14e-01 mean V/V0=0.5548 inner ok 7/7
+   [real_f1 outward] outer 5: th=[-4.586] b/yr=[-0.099] lam=(0,0) step=3.66e-02 mean V/V0=1.0334 inner ok 7/7
+   [real_f1 outward] outer 6: th=[-4.561] b/yr=[-0.098] lam=(0,0) step=2.49e-02 mean V/V0=1.0340 inner ok 7/7
+   [real_f1 outward] outer 7: th=[-4.545] b/yr=[-0.097] lam=(0,0) step=1.64e-02 mean V/V0=1.0346 inner ok 7/7
+   [real_f1 shuffled] outer 7: th=[-5.127, 0.038, 0.036, -0.054, 0.067] b/yr=[0.126, -0.629, 2.011] lam=(0.028,0.234) step=7.53e-02 mean V/V0=0.5346 inner ok 7/7
+   [real_f1 shuffled] outer 8: th=[-5.131, 0.039, 0.038, -0.054, 0.07] b/yr=[0.126, -0.668, 2.06] lam=(0.0276,0.23) step=4.92e-02 mean V/V0=0.5216 inner ok 7/7
+   [real_f1 shuffled] outer 9: th=[-5.132, 0.04, 0.039, -0.055, 0.072] b/yr=[0.126, -0.702, 2.092] lam=(0.0275,0.228) step=3.45e-02 mean V/V0=0.5128 inner ok 7/7
+   [real_f1 outward] outer 8: th=[-4.552] b/yr=[-0.102] lam=(0,0) step=6.85e-03 mean V/V0=1.0382 inner ok 6/7
+   [real_f1 shuffled] outer 10: th=[-5.129, 0.04, 0.04, -0.055, 0.073] b/yr=[0.128, -0.733, 2.111] lam=(0.0275,0.227) step=3.11e-02 mean V/V0=0.5072 inner ok 7/7
+   [real_f1 shuffled] outer 11: th=[-5.124, 0.041, 0.04, -0.056, 0.073] b/yr=[0.13, -0.762, 2.121] lam=(0.0277,0.226) step=2.87e-02 mean V/V0=0.5034 inner ok 7/7
+   DONE fold 1 outward: th=[-4.552] b/yr=[-0.102] converged=False
+   DONE fold 1 shuffled: th=[-5.124, 0.041, 0.04, -0.056, 0.073] b/yr=[0.13, -0.762, 2.121] converged=True
+
+  PRIMARY: LAST SCAN B -- forward(A) under frozen weights; rel L1 (lower better) | Dice (higher better)
+     pid visit  day fold            B=A        outward           full       shuffled        rotated  treated-inside
+    0007    02   83    0   0.945|0.555   0.895|0.597   0.825|0.621   1.112|0.578   0.962|0.567  YES
+    0022    02  183    0   1.339|0.330   1.673|0.286   1.786|0.308   3.091|0.209   1.810|0.088  YES
+    0025    03  217    0   0.986|0.124   0.972|0.420   1.197|0.479   1.310|0.424   0.987|0.404  YES
+    0047    02  203    0   1.464|0.183   1.601|0.088   3.876|0.080   3.384|0.112   1.650|0.114  no
+    0050    04  167    0   4.639|0.189   5.517|0.080   8.418|0.102  13.209|0.125   7.852|0.079  YES
+    0155    02  186    0   0.928|0.566   1.062|0.504   1.157|0.355   1.827|0.440   1.199|0.445  YES
+    0178    02  614    0  20.901|0.090  32.333|0.000 1595.260|0.000 22662.878|0.026 1399.854|0.000  YES
+    0032    04  233    1   1.713|0.372   1.790|0.284   2.130|0.280   4.671|0.284   1.897|0.268  YES
+    0036    02   47    1   1.307|0.023   1.271|0.113   1.290|0.105   1.299|0.113   1.259|0.113  no
+    0037    03   44    1   0.989|0.495   0.972|0.505   0.970|0.499   1.003|0.497   0.980|0.499  YES
+    0053    03  114    1   1.759|0.192   1.598|0.214   1.617|0.198   2.014|0.214   1.701|0.201  YES
+    0120    02  213    1   2.752|0.033   2.555|0.045   3.078|0.061   5.225|0.053   3.396|0.061  YES
+    0124    02   76    1   0.828|0.487   0.742|0.746   0.768|0.765   0.835|0.745   0.730|0.746  YES
+    0176    02   58    1   0.714|0.616   0.727|0.722   0.712|0.727   0.790|0.722   0.730|0.690  no
+       full vs outward : rel L1 wins 3/14 median diff +0.1046 p=0.004 | Dice wins 7/14 median diff +0.0023 p=0.382
+       full vs shuffled: rel L1 wins 13/14 median diff -0.3426 p=0.003 | Dice wins 7/14 median diff -0.0009 p=1.000
+       full vs rotated : rel L1 wins 7/14 median diff +0.0098 p=0.391 | Dice wins 8/14 median diff +0.0063 p=0.209
+       full vs B=A     : rel L1 wins 6/14 median diff +0.2204 p=0.049 | Dice wins 8/14 median diff +0.0051 p=0.855
+    outward vs B=A     : rel L1 wins 7/14 median diff -0.0008 p=0.542 | Dice wins 8/14 median diff +0.0109 p=0.808
+   shuffled vs outward : rel L1 wins 0/14 median diff +0.5907 p=0.000 | Dice wins 5/14 median diff +0.0000 p=0.959
+    rotated vs outward : rel L1 wins 2/14 median diff +0.0848 p=0.002 | Dice wins 2/14 median diff -0.0094 p=0.062
+
+  PRIMARY: HELD-OUT MIDDLE SCANS (each at its own day) -- forward(A) under frozen weights; rel L1 (lower better) | Dice (higher better)
+     pid visit  day fold            B=A        outward           full       shuffled        rotated  treated-inside
+    0025    02  190    0   1.066|0.180   1.034|0.345   1.526|0.354   1.661|0.335   0.990|0.364  YES
+    0050    02   92    0   8.287|0.091   8.610|0.190   9.879|0.270  12.372|0.114   9.718|0.195  YES
+    0050    03  131    0   4.360|0.125   4.830|0.060   6.360|0.064   8.763|0.101   6.189|0.038  YES
+    0032    02   75    1   2.063|0.394   2.036|0.398   2.138|0.385   2.348|0.372   2.045|0.381  YES
+    0032    03  132    1   2.054|0.340   2.107|0.314   2.273|0.314   3.008|0.278   2.128|0.289  YES
+    0037    02   17    1   1.778|0.456   1.754|0.461   1.739|0.468   1.792|0.459   1.761|0.468  YES
+    0053    02   44    1   1.316|0.340   1.276|0.358   1.278|0.341   1.329|0.352   1.296|0.339  YES
+       full vs outward : rel L1 wins 1/7 median diff +0.1663 p=0.047 | Dice wins 4/7 median diff +0.0041 p=0.844
+       full vs shuffled: rel L1 wins 7/7 median diff -0.2102 p=0.016 | Dice wins 5/7 median diff +0.0133 p=0.375
+       full vs rotated : rel L1 wins 2/7 median diff +0.1452 p=0.078 | Dice wins 5/7 median diff +0.0044 p=0.156
+       full vs B=A     : rel L1 wins 2/7 median diff +0.2189 p=0.078 | Dice wins 4/7 median diff +0.0010 p=0.688
+    outward vs B=A     : rel L1 wins 4/7 median diff -0.0242 p=0.578 | Dice wins 5/7 median diff +0.0058 p=0.469
+   shuffled vs outward : rel L1 wins 0/7 median diff +0.6275 p=0.016 | Dice wins 1/7 median diff -0.0099 p=0.219
+    rotated vs outward : rel L1 wins 1/7 median diff +0.0203 p=0.156 | Dice wins 3/7 median diff -0.0177 p=0.375
+
+  WEIGHTS PER REFIT ROUND (outer 0 = fit on the plain paths):
+   fold 0 full: growth ['base', 'supply', 'leak'] | speed ['log_base_speed', 'free', 'cbv', 'infl', 'free_x_infl']
+      round  0: b/yr=[0.82, -0.125, -0.874]  th=[-4.176, 0.039, -0.238, -0.377, 0.06]
+      round  1: b/yr=[1.191, -0.114, -1.296]  th=[-3.901, 0.028, -0.332, -0.506, 0.039]  mean V/V0=0.8482
+      round  2: b/yr=[1.421, -0.082, -1.548]  th=[-3.822, 0.025, -0.388, -0.563, 0.004]  mean V/V0=0.8096
+      round  3: b/yr=[1.571, -0.057, -1.706]  th=[-3.796, 0.034, -0.425, -0.58, -0.032]  mean V/V0=0.7899
+      round  4: b/yr=[1.666, -0.042, -1.807]  th=[-3.792, 0.053, -0.447, -0.579, -0.061]  mean V/V0=0.7791
+      round  5: b/yr=[1.725, -0.033, -1.87]  th=[-3.796, 0.077, -0.458, -0.567, -0.084]  mean V/V0=0.7729
+      round  6: b/yr=[1.761, -0.028, -1.91]  th=[-3.803, 0.103, -0.461, -0.552, -0.1]  mean V/V0=0.7695
+      round  7: b/yr=[1.784, -0.027, -1.936]  th=[-3.811, 0.128, -0.46, -0.536, -0.113]  mean V/V0=0.7675
+   fold 0 shuffled: growth ['base', 'supply', 'leak'] | speed ['log_base_speed', 'free', 'cbv', 'infl', 'free_x_infl']
+      round  0: b/yr=[0.274, -0.022, 0.059]  th=[-4.519, 0.042, -0.029, -0.022, 0.04]
+      round  1: b/yr=[0.316, -0.138, 0.334]  th=[-4.117, 0.058, -0.041, -0.023, 0.048]  mean V/V0=0.9757
+      round  2: b/yr=[0.464, -0.406, 0.943]  th=[-3.989, 0.068, -0.05, -0.0, 0.06]  mean V/V0=0.9484
+      round  3: b/yr=[0.589, -0.704, 1.538]  th=[-3.961, 0.052, -0.04, 0.025, 0.061]  mean V/V0=0.8598
+      round  4: b/yr=[0.66, -0.95, 1.951]  th=[-3.948, 0.03, -0.023, 0.043, 0.054]  mean V/V0=0.7650
+      round  5: b/yr=[0.707, -1.144, 2.219]  th=[-3.931, 0.013, -0.009, 0.054, 0.045]  mean V/V0=0.7021
+      round  6: b/yr=[0.742, -1.297, 2.389]  th=[-3.91, 0.003, 0.002, 0.061, 0.036]  mean V/V0=0.6636
+      round  7: b/yr=[0.768, -1.422, 2.495]  th=[-3.888, -0.004, 0.01, 0.066, 0.028]  mean V/V0=0.6387
+      round  8: b/yr=[0.789, -1.525, 2.557]  th=[-3.867, -0.008, 0.016, 0.069, 0.021]  mean V/V0=0.6227
+      round  9: b/yr=[0.807, -1.613, 2.588]  th=[-3.849, -0.01, 0.02, 0.071, 0.017]  mean V/V0=0.6125
+      round 10: b/yr=[0.822, -1.688, 2.598]  th=[-3.833, -0.011, 0.024, 0.073, 0.014]  mean V/V0=0.6054
+      round 11: b/yr=[0.835, -1.754, 2.594]  th=[-3.82, -0.012, 0.026, 0.074, 0.012]  mean V/V0=0.6006
+      round 12: b/yr=[0.847, -1.813, 2.581]  th=[-3.809, -0.012, 0.028, 0.075, 0.011]  mean V/V0=0.5976
+   fold 0 rotated: growth ['base', 'supply', 'leak'] | speed ['log_base_speed', 'free', 'cbv', 'infl', 'free_x_infl']
+      round  0: b/yr=[0.331, 0.533, -0.203]  th=[-4.5, 0.011, -0.144, -0.092, -0.329]
+      round  1: b/yr=[0.315, 0.837, -0.165]  th=[-4.114, 0.015, -0.15, -0.09, -0.347]  mean V/V0=0.9407
+      round  2: b/yr=[0.276, 1.022, -0.068]  th=[-3.932, 0.027, -0.128, -0.066, -0.347]  mean V/V0=0.9169
+      round  3: b/yr=[0.236, 1.142, 0.037]  th=[-3.819, 0.038, -0.1, -0.042, -0.337]  mean V/V0=0.9022
+      round  4: b/yr=[0.202, 1.224, 0.135]  th=[-3.738, 0.047, -0.073, -0.023, -0.323]  mean V/V0=0.8929
+      round  5: b/yr=[0.173, 1.284, 0.223]  th=[-3.674, 0.053, -0.049, -0.009, -0.309]  mean V/V0=0.8863
+      round  6: b/yr=[0.15, 1.329, 0.3]  th=[-3.624, 0.056, -0.029, 0.001, -0.296]  mean V/V0=0.8814
+      round  7: b/yr=[0.126, 1.364, 0.366]  th=[-3.586, 0.06, -0.014, 0.007, -0.286]  mean V/V0=0.8820
+      round  8: b/yr=[0.111, 1.393, 0.424]  th=[-3.553, 0.062, -0.001, 0.012, -0.277]  mean V/V0=0.8792
+      round  9: b/yr=[0.099, 1.416, 0.475]  th=[-3.525, 0.063, 0.009, 0.016, -0.269]  mean V/V0=0.8769
+      round 10: b/yr=[0.089, 1.437, 0.521]  th=[-3.499, 0.063, 0.018, 0.018, -0.262]  mean V/V0=0.8749
+      round 11: b/yr=[0.08, 1.454, 0.561]  th=[-3.477, 0.063, 0.024, 0.02, -0.255]  mean V/V0=0.8732
+      round 12: b/yr=[0.073, 1.468, 0.597]  th=[-3.457, 0.062, 0.03, 0.021, -0.25]  mean V/V0=0.8717
+   fold 1 full: growth ['base', 'supply', 'leak'] | speed ['log_base_speed', 'free', 'cbv', 'infl', 'free_x_infl']
+      round  0: b/yr=[0.205, 0.593, -0.262]  th=[-5.405, 0.074, -0.104, -0.269, -0.267]
+      round  1: b/yr=[0.438, 0.912, -0.468]  th=[-5.038, 0.172, -0.14, -0.389, -0.252]  mean V/V0=0.9284
+      round  2: b/yr=[0.574, 1.073, -0.616]  th=[-4.919, 0.25, -0.161, -0.451, -0.208]  mean V/V0=0.8936
+      round  3: b/yr=[0.657, 1.154, -0.719]  th=[-4.879, 0.299, -0.18, -0.472, -0.181]  mean V/V0=0.8723
+      round  4: b/yr=[0.704, 1.193, -0.784]  th=[-4.871, 0.327, -0.197, -0.474, -0.168]  mean V/V0=0.8601
+      round  5: b/yr=[0.731, 1.212, -0.826]  th=[-4.878, 0.344, -0.211, -0.47, -0.163]  mean V/V0=0.8536
+      round  6: b/yr=[0.747, 1.22, -0.852]  th=[-4.891, 0.355, -0.222, -0.466, -0.161]  mean V/V0=0.8503
+      round  7: b/yr=[0.757, 1.224, -0.869]  th=[-4.905, 0.363, -0.229, -0.463, -0.161]  mean V/V0=0.8486
+   fold 1 shuffled: growth ['base', 'supply', 'leak'] | speed ['log_base_speed', 'free', 'cbv', 'infl', 'free_x_infl']
+      round  0: b/yr=[-0.109, -0.004, 0.017]  th=[-5.625, 0.027, 0.005, -0.011, 0.024]
+      round  1: b/yr=[-0.084, -0.055, 0.226]  th=[-5.121, 0.024, 0.001, -0.009, 0.031]  mean V/V0=1.0195
+      round  2: b/yr=[0.055, -0.233, 0.895]  th=[-4.978, 0.02, -0.0, -0.009, 0.036]  mean V/V0=0.9852
+      round  3: b/yr=[0.106, -0.37, 1.367]  th=[-5.02, 0.024, 0.009, -0.026, 0.042]  mean V/V0=0.7745
+      round  4: b/yr=[0.121, -0.461, 1.645]  th=[-5.065, 0.03, 0.019, -0.041, 0.051]  mean V/V0=0.6497
+      round  5: b/yr=[0.125, -0.529, 1.821]  th=[-5.097, 0.034, 0.028, -0.05, 0.059]  mean V/V0=0.5889
+      round  6: b/yr=[0.126, -0.584, 1.936]  th=[-5.117, 0.036, 0.033, -0.053, 0.064]  mean V/V0=0.5548
+      round  7: b/yr=[0.126, -0.629, 2.011]  th=[-5.127, 0.038, 0.036, -0.054, 0.067]  mean V/V0=0.5346
+      round  8: b/yr=[0.126, -0.668, 2.06]  th=[-5.131, 0.039, 0.038, -0.054, 0.07]  mean V/V0=0.5216
+      round  9: b/yr=[0.126, -0.702, 2.092]  th=[-5.132, 0.04, 0.039, -0.055, 0.072]  mean V/V0=0.5128
+      round 10: b/yr=[0.128, -0.733, 2.111]  th=[-5.129, 0.04, 0.04, -0.055, 0.073]  mean V/V0=0.5072
+      round 11: b/yr=[0.13, -0.762, 2.121]  th=[-5.124, 0.041, 0.04, -0.056, 0.073]  mean V/V0=0.5034
+   fold 1 rotated: growth ['base', 'supply', 'leak'] | speed ['log_base_speed', 'free', 'cbv', 'infl', 'free_x_infl']
+      round  0: b/yr=[-0.038, 0.443, -0.159]  th=[-5.499, -0.503, 0.526, -0.267, -0.068]
+      round  1: b/yr=[0.058, 0.763, -0.295]  th=[-5.135, -0.58, 0.587, -0.383, -0.055]  mean V/V0=0.9526
+      round  2: b/yr=[0.133, 0.955, -0.399]  th=[-5.005, -0.611, 0.605, -0.464, -0.003]  mean V/V0=0.9221
+      round  3: b/yr=[0.191, 1.066, -0.48]  th=[-4.929, -0.613, 0.594, -0.515, 0.079]  mean V/V0=0.9021
+      round  4: b/yr=[0.227, 1.124, -0.538]  th=[-4.878, -0.611, 0.573, -0.544, 0.143]  mean V/V0=0.8898
+      round  5: b/yr=[0.249, 1.152, -0.576]  th=[-4.844, -0.61, 0.548, -0.557, 0.19]  mean V/V0=0.8839
+      round  6: b/yr=[0.255, 1.165, -0.598]  th=[-4.839, -0.619, 0.539, -0.565, 0.209]  mean V/V0=0.8845
+      round  7: b/yr=[0.26, 1.17, -0.612]  th=[-4.838, -0.624, 0.53, -0.569, 0.222]  mean V/V0=0.8848
+
+  SECONDARY (diagnostic only): held-out V/V0 under frozen weights
+     pid fold   outward      full  shuffled   rotated
+    0007    0    0.7944    0.5307    0.5697    0.9487
+    0022    0    1.1308    0.5889    0.4928    1.0122
+    0025    0    0.8385    0.2648    0.2049    1.1999
+    0047    0    1.0247    1.3241    0.4255    0.9926
+    0050    0    1.2263    1.1689    0.6060    1.4285
+    0155    0    0.8392    1.1669    0.3201    0.5142
+    0178    0    1.4188    2.8550    0.2582    1.3058
+    0032    1    1.0724    1.1319    0.5451    0.9299
+    0036    1    1.0122    0.9349    0.9164    0.9719
+    0037    1    0.9842    0.9058    0.9008    0.9292
+    0053    1    0.9347    0.8978    0.7127    0.9589
+    0120    1    0.9586    1.0339    0.4808    0.8867
+    0124    1    0.9475    0.8174    0.6288    0.8711
+    0176    1    1.0117    0.8725    0.7760    0.9953

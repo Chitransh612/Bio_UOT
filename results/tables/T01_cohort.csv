@@ -1,0 +1,15 @@
+patient,held_out_in_fold,trained_in_half,visits,days,n_middle,mass_A,mass_B,grid,treatment_first_to_last
+0007,0,1,01 02,0 83,0,473.686,664.645,23 x 19 x 28,radiation days 8-55; chemo_start day 8
+0022,0,1,01 02,0 183,0,132.49,141.377,36 x 26 x 52,radiation days 20-63; chemo_start day 20
+0025,0,1,01 02 03,0 190 217,1,133.821,937.953,30 x 24 x 47,radiation days 28-70; chemo_start day 28
+0032,1,0,01 02 03 04,0 75 132 233,2,315.962,208.622,19 x 19 x 23,radiation days 5-47; chemo_start day 5
+0036,1,0,01 02,0 47,0,28.9074,87.2326,15 x 19 x 16,none recorded
+0037,1,0,01 02 03,0 17 44,1,1705.28,2760.99,28 x 26 x 40,surgery_last day 8
+0047,0,1,01 02,0 203,0,466.111,694.364,23 x 27 x 24,none recorded
+0050,0,1,01 02 03 04,0 92 131 167,2,2942.06,643.141,29 x 30 x 41,radiation days 1-57; chemo_start day 1; surgery_last day 13; surgery_last day 121
+0053,1,0,01 02 03,0 44 114,1,880.139,877.739,28 x 37 x 34,radiation days 50-68; surgery_last day 21; bevacizumab_last day 114
+0120,1,0,01 02,0 213,0,442.287,234.47,22 x 23 x 29,bevacizumab_last day 213
+0124,1,0,01 02,0 76,0,555.204,1194.12,36 x 28 x 27,radiation days 6-48; chemo_start day 6
+0155,0,1,01 02,0 186,0,203.8,398.08,18 x 21 x 21,radiation days 27-66; chemo_start day 27; surgery_last day 164
+0176,1,0,01 02,0 58,0,98.1215,179.169,16 x 20 x 21,none recorded
+0178,0,1,01 02,0 614,0,411.787,19.5267,20 x 23 x 25,radiation days 18-39; chemo_start day 8; bevacizumab_last day 614

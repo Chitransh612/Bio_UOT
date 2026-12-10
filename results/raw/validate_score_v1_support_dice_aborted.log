@@ -1,0 +1,45 @@
+=== Sat Nov  7 22:21:07 2026 stage=validate_score cohort (14 dated, eligible): ['0007', '0022', '0025', '0032', '0036', '0037', '0047', '0050', '0053', '0120', '0124', '0155', '0176', '0178']  maps=v2-winsor3
+   placebo 'gaming' weights from real fold-0 kappa=0 fits: shuffled: th=[-3.682, 0.017, 0.012, 0.076, -0.004] b=[1.32, -2.672, 6.184]; rotated: th=[-3.392, 0.07, 0.062, 0.12, -0.476] b=[0.312, 3.342, 0.675]
+
+  STRENGTH 0: rel L1 | Dice per fake patient (placebo = best of its variants)
+     pid               B=A  outward(planted            planted         recovered     shuffled:best      rotated:best
+    0007   0.749|0.430     0.078|1.000     0.078|1.000     0.119|1.000     0.138|1.000     0.131|1.000  
+    0032   1.327|0.439     0.083|1.000     0.083|1.000     0.185|1.000     0.230|1.000     0.247|1.000  
+    0036   0.924|0.429     0.079|1.000     0.079|1.000     0.115|1.000     0.149|1.000     0.117|1.000  
+    0047   1.239|0.458     0.078|1.000     0.078|1.000     0.181|1.000     0.211|1.000     0.215|1.000  
+    0124   0.891|0.274     0.082|1.000     0.082|1.000     0.127|1.000     0.149|1.000     0.130|1.000  
+    0155   1.312|0.444     0.080|1.000     0.080|1.000     0.202|1.000     0.228|1.000     0.200|1.000  
+   shuffled placebo, median rel L1 by weight variant (does inflating the weights help?): recovered 0.180  gaming 38.227
+   rotated placebo, median rel L1 by weight variant (does inflating the weights help?): recovered 0.165  gaming 0.749
+
+  STRENGTH 0.25: rel L1 | Dice per fake patient (placebo = best of its variants)
+     pid               B=A  outward(planted            planted         recovered     shuffled:best      rotated:best
+    0007   0.781|0.430     0.107|1.000     0.077|1.000     0.114|1.000     0.110|1.000     0.109|1.000  
+    0032   1.322|0.439     0.190|1.000     0.081|1.000     0.191|1.000     0.197|1.000     0.217|1.000  
+    0036   0.993|0.429     0.114|1.000     0.076|1.000     0.125|1.000     0.110|1.000     0.104|1.000  
+    0047   1.305|0.458     0.165|1.000     0.082|1.000     0.201|1.000     0.170|1.000     0.174|1.000  
+    0124   0.894|0.274     0.103|1.000     0.082|1.000     0.133|1.000     0.108|1.000     0.106|1.000  
+    0155   1.302|0.444     0.162|1.000     0.082|1.000     0.209|1.000     0.166|1.000     0.196|1.000  
+   shuffled placebo, median rel L1 by weight variant (does inflating the weights help?): x0.5 0.140  x1 0.151  x2 0.195  x4 0.336  x8 0.734  recovered 0.206  gaming 36.452
+   rotated placebo, median rel L1 by weight variant (does inflating the weights help?): x0.5 0.141  x1 0.172  x2 0.266  x4 0.439  x8 0.740  recovered 0.206  gaming 0.754
+   planted vs best shuffled: rel L1 wins 6/6 (median diff -0.0588), Dice wins 0/6 (median diff +0.0000)
+   recovered vs best shuffled: rel L1 wins 1/6 (median diff +0.0201), Dice wins 0/6 (median diff +0.0000)   [information]
+   planted vs best rotated: rel L1 wins 6/6 (median diff -0.0618), Dice wins 0/6 (median diff +0.0000)
+   recovered vs best rotated: rel L1 wins 1/6 (median diff +0.0172), Dice wins 0/6 (median diff +0.0000)   [information]
+   STRENGTH 0.25 SCORE VALIDATION: FAIL  (planted must win >= 5/6 on both)
+
+  STRENGTH 0.5: rel L1 | Dice per fake patient (placebo = best of its variants)
+     pid               B=A  outward(planted            planted         recovered     shuffled:best      rotated:best
+    0007   0.805|0.430     0.172|1.000     0.081|1.000     0.124|1.000     0.182|1.000     0.170|1.000  
+    0032   1.295|0.439     0.342|1.000     0.079|1.000     0.231|1.000     0.354|1.000     0.394|1.000  
+    0036   1.054|0.429     0.192|1.000     0.078|1.000     0.156|1.000     0.143|1.000     0.162|1.000  
+    0047   1.366|0.458     0.305|1.000     0.079|1.000     0.231|1.000     0.313|1.000     0.324|1.000  
+    0124   0.885|0.274     0.142|1.000     0.076|1.000     0.143|1.000     0.153|1.000     0.151|1.000  
+    0155   1.300|0.444     0.280|1.000     0.077|1.000     0.240|1.000     0.292|1.000     0.353|1.000  
+   shuffled placebo, median rel L1 by weight variant (does inflating the weights help?): x0.5 0.241  x1 0.268  x2 0.381  x4 0.742  x8 1.560  recovered 0.280  gaming 35.063
+   rotated placebo, median rel L1 by weight variant (does inflating the weights help?): x0.5 0.248  x1 0.318  x2 0.477  x4 0.758  x8 1.478  recovered 0.291  gaming 0.771
+   planted vs best shuffled: rel L1 wins 6/6 (median diff -0.1579), Dice wins 0/6 (median diff +0.0000)
+   recovered vs best shuffled: rel L1 wins 5/6 (median diff -0.0554), Dice wins 0/6 (median diff +0.0000)   [information]
+   planted vs best rotated: rel L1 wins 6/6 (median diff -0.1669), Dice wins 0/6 (median diff +0.0000)
+   recovered vs best rotated: rel L1 wins 6/6 (median diff -0.0698), Dice wins 0/6 (median diff +0.0000)   [information]
+   STRENGTH 0.5 SCORE VALIDATION: FAIL  (planted must win >= 5/6 on both)

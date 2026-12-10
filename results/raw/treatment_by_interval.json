@@ -1,0 +1,657 @@
+{
+ "0007": {
+  "events_day_since_A": {
+   "radiation_first": [
+    8.0
+   ],
+   "radiation_last": [
+    55.0
+   ],
+   "chemo_start": [
+    8.0
+   ],
+   "bevacizumab_last": [],
+   "surgery_last": [],
+   "other": []
+  },
+  "unknown_fields": [
+   "bevacizumab_last",
+   "chemo_start",
+   "radiation_first",
+   "radiation_last"
+  ],
+  "intervals": [
+   {
+    "interval": "01->02",
+    "days": [
+     0.0,
+     83.0
+    ],
+    "treatment_inside": true,
+    "events": [
+     "radiation days 8-55",
+     "chemo_start day 8"
+    ]
+   }
+  ],
+  "chemo_started_before_A_maybe_ongoing": false,
+  "note": "Temodar end dates are not in the CSV; chemo started before A may continue inside the interval."
+ },
+ "0022": {
+  "events_day_since_A": {
+   "radiation_first": [
+    20.0
+   ],
+   "radiation_last": [
+    63.0
+   ],
+   "chemo_start": [
+    20.0
+   ],
+   "bevacizumab_last": [],
+   "surgery_last": [],
+   "other": []
+  },
+  "unknown_fields": [
+   "bevacizumab_last",
+   "chemo_start",
+   "radiation_first",
+   "radiation_last"
+  ],
+  "intervals": [
+   {
+    "interval": "01->02",
+    "days": [
+     0.0,
+     183.0
+    ],
+    "treatment_inside": true,
+    "events": [
+     "radiation days 20-63",
+     "chemo_start day 20"
+    ]
+   }
+  ],
+  "chemo_started_before_A_maybe_ongoing": false,
+  "note": "Temodar end dates are not in the CSV; chemo started before A may continue inside the interval."
+ },
+ "0025": {
+  "events_day_since_A": {
+   "radiation_first": [
+    28.0
+   ],
+   "radiation_last": [
+    70.0
+   ],
+   "chemo_start": [
+    28.0
+   ],
+   "bevacizumab_last": [],
+   "surgery_last": [],
+   "other": []
+  },
+  "unknown_fields": [
+   "bevacizumab_last",
+   "chemo_start",
+   "radiation_first",
+   "radiation_last"
+  ],
+  "intervals": [
+   {
+    "interval": "01->03",
+    "days": [
+     0.0,
+     217.0
+    ],
+    "treatment_inside": true,
+    "events": [
+     "radiation days 28-70",
+     "chemo_start day 28"
+    ]
+   },
+   {
+    "interval": "01->02",
+    "days": [
+     0.0,
+     190.0
+    ],
+    "treatment_inside": true,
+    "events": [
+     "radiation days 28-70",
+     "chemo_start day 28"
+    ]
+   },
+   {
+    "interval": "02->03",
+    "days": [
+     190.0,
+     217.0
+    ],
+    "treatment_inside": false,
+    "events": []
+   }
+  ],
+  "chemo_started_before_A_maybe_ongoing": false,
+  "note": "Temodar end dates are not in the CSV; chemo started before A may continue inside the interval."
+ },
+ "0032": {
+  "events_day_since_A": {
+   "radiation_first": [
+    5.0
+   ],
+   "radiation_last": [
+    47.0
+   ],
+   "chemo_start": [
+    5.0
+   ],
+   "bevacizumab_last": [],
+   "surgery_last": [],
+   "other": []
+  },
+  "unknown_fields": [
+   "bevacizumab_last",
+   "chemo_start",
+   "radiation_first",
+   "radiation_last"
+  ],
+  "intervals": [
+   {
+    "interval": "01->04",
+    "days": [
+     0.0,
+     233.0
+    ],
+    "treatment_inside": true,
+    "events": [
+     "radiation days 5-47",
+     "chemo_start day 5"
+    ]
+   },
+   {
+    "interval": "01->02",
+    "days": [
+     0.0,
+     75.0
+    ],
+    "treatment_inside": true,
+    "events": [
+     "radiation days 5-47",
+     "chemo_start day 5"
+    ]
+   },
+   {
+    "interval": "02->03",
+    "days": [
+     75.0,
+     132.0
+    ],
+    "treatment_inside": false,
+    "events": []
+   },
+   {
+    "interval": "03->04",
+    "days": [
+     132.0,
+     233.0
+    ],
+    "treatment_inside": false,
+    "events": []
+   }
+  ],
+  "chemo_started_before_A_maybe_ongoing": false,
+  "note": "Temodar end dates are not in the CSV; chemo started before A may continue inside the interval."
+ },
+ "0036": {
+  "events_day_since_A": {
+   "radiation_first": [
+    -312.0
+   ],
+   "radiation_last": [
+    -273.0
+   ],
+   "chemo_start": [
+    -312.0
+   ],
+   "bevacizumab_last": [],
+   "surgery_last": [],
+   "other": []
+  },
+  "unknown_fields": [
+   "bevacizumab_last",
+   "other"
+  ],
+  "intervals": [
+   {
+    "interval": "01->02",
+    "days": [
+     0.0,
+     47.0
+    ],
+    "treatment_inside": false,
+    "events": []
+   }
+  ],
+  "chemo_started_before_A_maybe_ongoing": true,
+  "note": "Temodar end dates are not in the CSV; chemo started before A may continue inside the interval."
+ },
+ "0037": {
+  "events_day_since_A": {
+   "radiation_first": [],
+   "radiation_last": [],
+   "chemo_start": [],
+   "bevacizumab_last": [
+    -61.0
+   ],
+   "surgery_last": [
+    8.0
+   ],
+   "other": []
+  },
+  "unknown_fields": [
+   "chemo_start",
+   "other",
+   "radiation_first",
+   "radiation_last"
+  ],
+  "intervals": [
+   {
+    "interval": "01->03",
+    "days": [
+     0.0,
+     44.0
+    ],
+    "treatment_inside": true,
+    "events": [
+     "surgery_last day 8"
+    ]
+   },
+   {
+    "interval": "01->02",
+    "days": [
+     0.0,
+     17.0
+    ],
+    "treatment_inside": true,
+    "events": [
+     "surgery_last day 8"
+    ]
+   },
+   {
+    "interval": "02->03",
+    "days": [
+     17.0,
+     44.0
+    ],
+    "treatment_inside": false,
+    "events": []
+   }
+  ],
+  "chemo_started_before_A_maybe_ongoing": false,
+  "note": "Temodar end dates are not in the CSV; chemo started before A may continue inside the interval."
+ },
+ "0047": {
+  "events_day_since_A": {
+   "radiation_first": [
+    -144.0
+   ],
+   "radiation_last": [
+    -72.0
+   ],
+   "chemo_start": [
+    -144.0
+   ],
+   "bevacizumab_last": [],
+   "surgery_last": [],
+   "other": []
+  },
+  "unknown_fields": [
+   "bevacizumab_last"
+  ],
+  "intervals": [
+   {
+    "interval": "01->02",
+    "days": [
+     0.0,
+     203.0
+    ],
+    "treatment_inside": false,
+    "events": []
+   }
+  ],
+  "chemo_started_before_A_maybe_ongoing": true,
+  "note": "Temodar end dates are not in the CSV; chemo started before A may continue inside the interval."
+ },
+ "0050": {
+  "events_day_since_A": {
+   "radiation_first": [
+    1.0
+   ],
+   "radiation_last": [
+    57.0
+   ],
+   "chemo_start": [
+    1.0
+   ],
+   "bevacizumab_last": [],
+   "surgery_last": [
+    13.0,
+    121.0
+   ],
+   "other": []
+  },
+  "unknown_fields": [
+   "bevacizumab_last",
+   "chemo_start",
+   "other",
+   "radiation_first",
+   "radiation_last"
+  ],
+  "intervals": [
+   {
+    "interval": "01->04",
+    "days": [
+     0.0,
+     167.0
+    ],
+    "treatment_inside": true,
+    "events": [
+     "radiation days 1-57",
+     "chemo_start day 1",
+     "surgery_last day 13",
+     "surgery_last day 121"
+    ]
+   },
+   {
+    "interval": "01->02",
+    "days": [
+     0.0,
+     92.0
+    ],
+    "treatment_inside": true,
+    "events": [
+     "radiation days 1-57",
+     "chemo_start day 1",
+     "surgery_last day 13"
+    ]
+   },
+   {
+    "interval": "02->03",
+    "days": [
+     92.0,
+     131.0
+    ],
+    "treatment_inside": true,
+    "events": [
+     "surgery_last day 121"
+    ]
+   },
+   {
+    "interval": "03->04",
+    "days": [
+     131.0,
+     167.0
+    ],
+    "treatment_inside": false,
+    "events": []
+   }
+  ],
+  "chemo_started_before_A_maybe_ongoing": false,
+  "note": "Temodar end dates are not in the CSV; chemo started before A may continue inside the interval."
+ },
+ "0053": {
+  "events_day_since_A": {
+   "radiation_first": [
+    50.0
+   ],
+   "radiation_last": [
+    68.0
+   ],
+   "chemo_start": [
+    -162.0
+   ],
+   "bevacizumab_last": [
+    114.0
+   ],
+   "surgery_last": [
+    21.0
+   ],
+   "other": []
+  },
+  "unknown_fields": [
+   "bevacizumab_last",
+   "radiation_first",
+   "radiation_last"
+  ],
+  "intervals": [
+   {
+    "interval": "01->03",
+    "days": [
+     0.0,
+     114.0
+    ],
+    "treatment_inside": true,
+    "events": [
+     "radiation days 50-68",
+     "surgery_last day 21",
+     "bevacizumab_last day 114"
+    ]
+   },
+   {
+    "interval": "01->02",
+    "days": [
+     0.0,
+     44.0
+    ],
+    "treatment_inside": true,
+    "events": [
+     "surgery_last day 21"
+    ]
+   },
+   {
+    "interval": "02->03",
+    "days": [
+     44.0,
+     114.0
+    ],
+    "treatment_inside": true,
+    "events": [
+     "radiation days 50-68",
+     "bevacizumab_last day 114"
+    ]
+   }
+  ],
+  "chemo_started_before_A_maybe_ongoing": true,
+  "note": "Temodar end dates are not in the CSV; chemo started before A may continue inside the interval."
+ },
+ "0120": {
+  "events_day_since_A": {
+   "radiation_first": [
+    -346.0
+   ],
+   "radiation_last": [
+    -304.0
+   ],
+   "chemo_start": [
+    -346.0
+   ],
+   "bevacizumab_last": [
+    213.0
+   ],
+   "surgery_last": [
+    -14.0
+   ],
+   "other": []
+  },
+  "unknown_fields": [
+   "bevacizumab_last"
+  ],
+  "intervals": [
+   {
+    "interval": "01->02",
+    "days": [
+     0.0,
+     213.0
+    ],
+    "treatment_inside": true,
+    "events": [
+     "bevacizumab_last day 213"
+    ]
+   }
+  ],
+  "chemo_started_before_A_maybe_ongoing": true,
+  "note": "Temodar end dates are not in the CSV; chemo started before A may continue inside the interval."
+ },
+ "0124": {
+  "events_day_since_A": {
+   "radiation_first": [
+    6.0
+   ],
+   "radiation_last": [
+    48.0
+   ],
+   "chemo_start": [
+    6.0
+   ],
+   "bevacizumab_last": [],
+   "surgery_last": [],
+   "other": []
+  },
+  "unknown_fields": [
+   "bevacizumab_last",
+   "radiation_first",
+   "radiation_last"
+  ],
+  "intervals": [
+   {
+    "interval": "01->02",
+    "days": [
+     0.0,
+     76.0
+    ],
+    "treatment_inside": true,
+    "events": [
+     "radiation days 6-48",
+     "chemo_start day 6"
+    ]
+   }
+  ],
+  "chemo_started_before_A_maybe_ongoing": false,
+  "note": "Temodar end dates are not in the CSV; chemo started before A may continue inside the interval."
+ },
+ "0155": {
+  "events_day_since_A": {
+   "radiation_first": [
+    27.0
+   ],
+   "radiation_last": [
+    66.0
+   ],
+   "chemo_start": [
+    27.0
+   ],
+   "bevacizumab_last": [],
+   "surgery_last": [
+    164.0
+   ],
+   "other": []
+  },
+  "unknown_fields": [
+   "bevacizumab_last",
+   "chemo_start",
+   "radiation_first",
+   "radiation_last"
+  ],
+  "intervals": [
+   {
+    "interval": "01->02",
+    "days": [
+     0.0,
+     186.0
+    ],
+    "treatment_inside": true,
+    "events": [
+     "radiation days 27-66",
+     "chemo_start day 27",
+     "surgery_last day 164"
+    ]
+   }
+  ],
+  "chemo_started_before_A_maybe_ongoing": false,
+  "note": "Temodar end dates are not in the CSV; chemo started before A may continue inside the interval."
+ },
+ "0176": {
+  "events_day_since_A": {
+   "radiation_first": [
+    -91.0
+   ],
+   "radiation_last": [
+    -21.0
+   ],
+   "chemo_start": [
+    -91.0
+   ],
+   "bevacizumab_last": [],
+   "surgery_last": [],
+   "other": []
+  },
+  "unknown_fields": [
+   "bevacizumab_last"
+  ],
+  "intervals": [
+   {
+    "interval": "01->02",
+    "days": [
+     0.0,
+     58.0
+    ],
+    "treatment_inside": false,
+    "events": []
+   }
+  ],
+  "chemo_started_before_A_maybe_ongoing": true,
+  "note": "Temodar end dates are not in the CSV; chemo started before A may continue inside the interval."
+ },
+ "0178": {
+  "events_day_since_A": {
+   "radiation_first": [
+    18.0
+   ],
+   "radiation_last": [
+    39.0
+   ],
+   "chemo_start": [
+    8.0
+   ],
+   "bevacizumab_last": [
+    614.0
+   ],
+   "surgery_last": [],
+   "other": []
+  },
+  "unknown_fields": [
+   "bevacizumab_last",
+   "chemo_start",
+   "other",
+   "radiation_first",
+   "radiation_last"
+  ],
+  "intervals": [
+   {
+    "interval": "01->02",
+    "days": [
+     0.0,
+     614.0
+    ],
+    "treatment_inside": true,
+    "events": [
+     "radiation days 18-39",
+     "chemo_start day 8",
+     "bevacizumab_last day 614"
+    ]
+   }
+  ],
+  "chemo_started_before_A_maybe_ongoing": false,
+  "note": "Temodar end dates are not in the CSV; chemo started before A may continue inside the interval."
+ }
+}

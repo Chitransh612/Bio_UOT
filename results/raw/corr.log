@@ -1,0 +1,42 @@
+=== Sat Nov  7 06:40:38 2026 stage=corr cohort (14 dated, eligible): ['0007', '0022', '0025', '0032', '0036', '0037', '0047', '0050', '0053', '0120', '0124', '0155', '0176', '0178']  maps=v2-winsor3
+   0007: 01->02 TREATED radiation days 8-55; chemo_start day 8
+   0022: 01->02 TREATED radiation days 20-63; chemo_start day 20
+   0025: 01->03 TREATED radiation days 28-70; chemo_start day 28 | 01->02 TREATED radiation days 28-70; chemo_start day 28 | 02->03 untreated
+   0032: 01->04 TREATED radiation days 5-47; chemo_start day 5 | 01->02 TREATED radiation days 5-47; chemo_start day 5 | 02->03 untreated | 03->04 untreated
+   0036: 01->02 untreated  [chemo started before A]
+   0037: 01->03 TREATED surgery_last day 8 | 01->02 TREATED surgery_last day 8 | 02->03 untreated
+   0047: 01->02 untreated  [chemo started before A]
+   0050: 01->04 TREATED radiation days 1-57; chemo_start day 1; surgery_last day 13; surgery_last day 121 | 01->02 TREATED radiation days 1-57; chemo_start day 1; surgery_last day 13 | 02->03 TREATED surgery_last day 121 | 03->04 untreated
+   0053: 01->03 TREATED radiation days 50-68; surgery_last day 21; bevacizumab_last day 114 | 01->02 TREATED surgery_last day 21 | 02->03 TREATED radiation days 50-68; bevacizumab_last day 114  [chemo started before A]
+   0120: 01->02 TREATED bevacizumab_last day 213  [chemo started before A]
+   0124: 01->02 TREATED radiation days 6-48; chemo_start day 6
+   0155: 01->02 TREATED radiation days 27-66; chemo_start day 27; surgery_last day 164
+   0176: 01->02 untreated  [chemo started before A]
+   0178: 01->02 TREATED radiation days 18-39; chemo_start day 8; bevacizumab_last day 614
+   0007: ROI 2424 cells
+   0022: ROI 1655 cells
+   0025: ROI 3149 cells
+   0032: ROI 1674 cells
+   0036: ROI 837 cells
+   0037: ROI 6574 cells
+   0047: ROI 3418 cells
+   0050: ROI 6713 cells
+   0053: ROI 4887 cells
+   0120: ROI 2711 cells
+   0124: ROI 3579 cells
+   0155: ROI 1642 cells
+   0176: ROI 1036 cells
+   0178: ROI 1849 cells
+
+MEDIAN Pearson r within ROI across patients (min..max in brackets):
+                      free           hind            cbv           infl    free_x_infl         supply           cell           leak
+        free+1.00[+1.00,+1.00] +0.73[+0.41,+0.86] -0.30[-0.75,+0.54] +0.03[-0.36,+0.27] -0.43[-0.79,-0.05] +0.32[-0.17,+0.69] -0.57[-0.84,-0.20] +0.21[-0.14,+0.55]
+        hind+0.73[+0.41,+0.86] +1.00[+1.00,+1.00] -0.04[-0.49,+0.51] +0.13[-0.02,+0.45] -0.31[-0.67,+0.04] +0.01[-0.64,+0.41] -0.01[-0.50,+0.68] +0.19[-0.52,+0.83]
+         cbv-0.30[-0.75,+0.54] -0.04[-0.49,+0.51] +1.00[+1.00,+1.00] +0.05[-0.31,+0.36] +0.19[-0.45,+0.58] +0.60[-0.14,+0.92] +0.39[-0.13,+0.81] +0.32[-0.13,+0.52]
+        infl+0.03[-0.36,+0.27] +0.13[-0.02,+0.45] +0.05[-0.31,+0.36] +1.00[+1.00,+1.00] -0.03[-0.66,+0.78] -0.08[-0.60,+0.24] +0.27[-0.08,+0.62] +0.02[-0.21,+0.31]
+ free_x_infl-0.43[-0.79,-0.05] -0.31[-0.67,+0.04] +0.19[-0.45,+0.58] -0.03[-0.66,+0.78] +1.00[+1.00,+1.00] -0.20[-0.54,+0.28] +0.17[-0.09,+0.46] -0.13[-0.30,+0.25]
+      supply+0.32[-0.17,+0.69] +0.01[-0.64,+0.41] +0.60[-0.14,+0.92] -0.08[-0.60,+0.24] -0.20[-0.54,+0.28] +1.00[+1.00,+1.00] -0.42[-0.82,-0.23] +0.41[+0.00,+0.72]
+        cell-0.57[-0.84,-0.20] -0.01[-0.50,+0.68] +0.39[-0.13,+0.81] +0.27[-0.08,+0.62] +0.17[-0.09,+0.46] -0.42[-0.82,-0.23] +1.00[+1.00,+1.00] -0.25[-0.79,+0.33]
+        leak+0.21[-0.14,+0.55] +0.19[-0.52,+0.83] +0.32[-0.13,+0.52] +0.02[-0.21,+0.31] -0.13[-0.30,+0.25] +0.41[+0.00,+0.72] -0.25[-0.79,+0.33] +1.00[+1.00,+1.00]
+
+pairs with |median r| > 0.7: [('free', 'hind', 0.7326970035127178)]

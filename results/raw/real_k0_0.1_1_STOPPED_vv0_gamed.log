@@ -1,0 +1,80 @@
+=== Sat Nov  7 11:08:07 2026 stage=real cohort (14 dated, eligible): ['0007', '0022', '0025', '0032', '0036', '0037', '0047', '0050', '0053', '0120', '0124', '0155', '0176', '0178']  maps=v2-winsor3
+   stratified split (seed 20261107): half1=['0032', '0036', '0037', '0053', '0120', '0124', '0176']  half2=['0007', '0022', '0025', '0047', '0050', '0155', '0178']  (3+-visit patients: ['0032', '0037', '0053'] | ['0025', '0050'])
+   fold 0 test half ['0007', '0022', '0025', '0047', '0050', '0155', '0178']: 3 middle frames, 3 with tumour mass, 2 with mass inside the A-B range (0025 v02, 0050 v02, 0050 v03)
+   fold 1 test half ['0032', '0036', '0037', '0053', '0120', '0124', '0176']: 4 middle frames, 4 with tumour mass, 0 with mass inside the A-B range (0032 v02, 0032 v03, 0037 v02, 0053 v02)
+   plain solves: ['0007', '0022', '0025', '0032', '0036', '0037', '0047', '0050', '0053', '0120', '0124', '0155', '0176', '0178']
+   plain 0176: V0=365.121 it=2900 rel=9.6e-04 ok 219s
+   plain 0036: V0=686.453 it=6000 rel=1.0e-03 NOT CONVERGED 308s
+   plain 0155: V0=1460.005 it=3000 rel=9.9e-04 ok 356s
+   plain 0032: V0=1477.926 it=3900 rel=9.9e-04 ok 723s
+   plain 0007: V0=1956.943 it=2800 rel=1.0e-03 ok 776s
+   plain 0124: V0=3238.318 it=2200 rel=1.0e-03 ok 1237s
+   plain 0047: V0=6203.650 it=4500 rel=9.9e-04 ok 1355s
+   plain 0178: V0=4097.129 it=6000 rel=1.1e-03 NOT CONVERGED 1395s
+   plain 0037: V0=9723.667 it=2700 rel=9.5e-04 ok 1528s
+   plain 0120: V0=5743.896 it=6000 rel=1.0e-03 NOT CONVERGED 1678s
+   plain 0050: V0=24520.866 it=4900 rel=9.9e-04 ok 2751s
+   plain 0053: V0=9351.183 it=5100 rel=9.8e-04 ok 2783s
+   plain 0025: V0=8090.841 it=6000 rel=9.8e-04 ok 2998s
+   plain 0022: V0=1171.536 it=6000 rel=1.5e-03 NOT CONVERGED 3655s
+
+  FOLD 0 model outward: train ['0032', '0036', '0037', '0053', '0120', '0124', '0176']
+   [outward] ridge (curvature, kappa=0.1) speed=0 growth=0 | outer 0 th=[-4.523] b/yr=[0.272] (unpenalised th=[-4.523] b/yr=[0.272])
+   [outward] outer 1: th=[-4.118] b/yr=[0.283] lam=(0,0) step=4.05e-01 mean V/V0=0.9779 inner ok 3/7
+   [outward] outer 2: th=[-3.972] b/yr=[0.286] lam=(0,0) step=1.46e-01 mean V/V0=0.9764 inner ok 5/7
+   [outward] outer 3: th=[-3.908] b/yr=[0.29] lam=(0,0) step=6.41e-02 mean V/V0=0.9760 inner ok 7/7
+   [outward] outer 4: th=[-3.882] b/yr=[0.29] lam=(0,0) step=2.61e-02 mean V/V0=0.9781 inner ok 7/7
+   [outward] outer 5: th=[-3.869] b/yr=[0.29] lam=(0,0) step=1.28e-02 mean V/V0=0.9787 inner ok 7/7
+   outward: th=[-3.869] b/yr=[0.29]  test V/V0: 0155=0.8392 0007=0.7944 0178=1.4188 0047=1.0247 0025=0.8385 0050=1.2263 0022=1.1308
+
+  FOLD 0 model full_k0: train ['0032', '0036', '0037', '0053', '0120', '0124', '0176']
+   [full_k0] ridge (curvature, kappa=0.0) speed=0 growth=0 | outer 0 th=[-4.179, 0.112, -0.26, -0.496, 0.126] b/yr=[1.003, 0.099, -1.157] (unpenalised th=[-4.179, 0.112, -0.26, -0.496, 0.126] b/yr=[1.003, 0.099, -1.157])
+   [full_k0] outer 1: th=[-3.978, 0.17, -0.365, -0.774, 0.173] b/yr=[1.742, 0.557, -2.048] lam=(0,0) step=8.92e-01 mean V/V0=0.8266 inner ok 3/7
+   [full_k0] outer 2: th=[-3.997, 0.236, -0.44, -0.998, 0.199] b/yr=[2.424, 1.114, -2.85] lam=(0,0) step=8.02e-01 mean V/V0=0.7618 inner ok 7/7
+   [full_k0] outer 3: th=[-4.085, 0.293, -0.505, -1.172, 0.213] b/yr=[3.036, 1.654, -3.562] lam=(0,0) step=7.12e-01 mean V/V0=0.7156 inner ok 7/7
+   [full_k0] outer 4: th=[-4.201, 0.34, -0.563, -1.306, 0.223] b/yr=[3.567, 2.131, -4.185] lam=(0,0) step=6.22e-01 mean V/V0=0.6817 inner ok 7/7
+   [full_k0] outer 5: th=[-4.33, 0.38, -0.615, -1.412, 0.225] b/yr=[4.022, 2.54, -4.725] lam=(0,0) step=5.40e-01 mean V/V0=0.6571 inner ok 7/7
+   [full_k0] outer 6: th=[-4.466, 0.414, -0.66, -1.497, 0.22] b/yr=[4.41, 2.889, -5.196] lam=(0,0) step=4.71e-01 mean V/V0=0.6391 inner ok 7/7
+   [full_k0] outer 7: th=[-4.605, 0.443, -0.7, -1.562, 0.205] b/yr=[4.743, 3.185, -5.609] lam=(0,0) step=4.13e-01 mean V/V0=0.6265 inner ok 7/7
+   [full_k0] outer 8: th=[-4.746, 0.465, -0.732, -1.609, 0.177] b/yr=[5.033, 3.439, -5.975] lam=(0,0) step=3.65e-01 mean V/V0=0.6164 inner ok 7/7
+   [full_k0] outer 9: th=[-4.887, 0.485, -0.758, -1.643, 0.137] b/yr=[5.287, 3.659, -6.3] lam=(0,0) step=3.25e-01 mean V/V0=0.6085 inner ok 7/7
+   [full_k0] outer 10: th=[-5.026, 0.504, -0.771, -1.664, 0.086] b/yr=[5.51, 3.851, -6.59] lam=(0,0) step=2.90e-01 mean V/V0=0.6026 inner ok 7/7
+   [full_k0] outer 11: th=[-5.159, 0.519, -0.767, -1.66, 0.006] b/yr=[5.708, 4.024, -6.852] lam=(0,0) step=2.62e-01 mean V/V0=0.5975 inner ok 7/7
+   [full_k0] outer 12: th=[-5.29, 0.526, -0.767, -1.645, -0.075] b/yr=[5.887, 4.18, -7.089] lam=(0,0) step=2.37e-01 mean V/V0=0.5934 inner ok 7/7
+   full_k0: th=[-5.29, 0.526, -0.767, -1.645, -0.075] b/yr=[5.887, 4.18, -7.089]  test V/V0: 0155=0.3251 0025=0.1425 0178=2.1053 0007=0.5364 0047=1.4271 0022=0.3018 0050=1.0164
+
+  FOLD 0 model shuffled_k0: train ['0032', '0036', '0037', '0053', '0120', '0124', '0176']
+   [shuffled_k0] ridge (curvature, kappa=0.0) speed=0 growth=0 | outer 0 th=[-4.52, 0.057, -0.037, -0.027, 0.056] b/yr=[0.274, -0.027, 0.071] (unpenalised th=[-4.52, 0.057, -0.037, -0.027, 0.056] b/yr=[0.274, -0.027, 0.071])
+   [shuffled_k0] outer 1: th=[-4.119, 0.088, -0.057, -0.03, 0.077] b/yr=[0.333, -0.191, 0.458] lam=(0,0) step=4.01e-01 mean V/V0=0.9750 inner ok 3/7
+   [shuffled_k0] outer 2: th=[-4.0, 0.109, -0.069, -0.005, 0.101] b/yr=[0.542, -0.558, 1.332] lam=(0,0) step=8.74e-01 mean V/V0=0.9323 inner ok 5/7
+   [shuffled_k0] outer 3: th=[-3.97, 0.097, -0.059, 0.026, 0.107] b/yr=[0.688, -0.927, 2.191] lam=(0,0) step=8.59e-01 mean V/V0=0.7996 inner ok 6/7
+   [shuffled_k0] outer 4: th=[-3.942, 0.079, -0.043, 0.048, 0.1] b/yr=[0.786, -1.232, 2.893] lam=(0,0) step=7.02e-01 mean V/V0=0.6791 inner ok 7/7
+   [shuffled_k0] outer 5: th=[-3.905, 0.061, -0.029, 0.06, 0.083] b/yr=[0.867, -1.489, 3.481] lam=(0,0) step=5.88e-01 mean V/V0=0.5982 inner ok 7/7
+   [shuffled_k0] outer 6: th=[-3.865, 0.047, -0.019, 0.067, 0.063] b/yr=[0.941, -1.712, 3.99] lam=(0,0) step=5.09e-01 mean V/V0=0.5450 inner ok 7/7
+   [shuffled_k0] outer 7: th=[-3.827, 0.037, -0.011, 0.071, 0.045] b/yr=[1.012, -1.91, 4.442] lam=(0,0) step=4.52e-01 mean V/V0=0.5056 inner ok 7/7
+   [shuffled_k0] outer 8: th=[-3.791, 0.03, -0.005, 0.074, 0.03] b/yr=[1.078, -2.089, 4.85] lam=(0,0) step=4.08e-01 mean V/V0=0.4752 inner ok 7/7
+   [shuffled_k0] outer 9: th=[-3.76, 0.025, 0.001, 0.076, 0.019] b/yr=[1.143, -2.252, 5.222] lam=(0,0) step=3.72e-01 mean V/V0=0.4521 inner ok 7/7
+   [shuffled_k0] outer 10: th=[-3.732, 0.022, 0.005, 0.076, 0.009] b/yr=[1.205, -2.402, 5.566] lam=(0,0) step=3.44e-01 mean V/V0=0.4327 inner ok 7/7
+   [shuffled_k0] outer 11: th=[-3.706, 0.019, 0.009, 0.077, 0.002] b/yr=[1.264, -2.542, 5.886] lam=(0,0) step=3.20e-01 mean V/V0=0.4170 inner ok 7/7
+   [shuffled_k0] outer 12: th=[-3.682, 0.017, 0.012, 0.076, -0.004] b/yr=[1.32, -2.672, 6.184] lam=(0,0) step=2.99e-01 mean V/V0=0.4036 inner ok 7/7
+   shuffled_k0: th=[-3.682, 0.017, 0.012, 0.076, -0.004] b/yr=[1.32, -2.672, 6.184]  test V/V0: 0155=0.2261 0025=0.1135 0178=0.1609 0007=0.3820 0047=0.2353 0050=0.2971 0022=0.2874
+
+  FOLD 0 model rotated_k0: train ['0032', '0036', '0037', '0053', '0120', '0124', '0176']
+   [rotated_k0] ridge (curvature, kappa=0.0) speed=0 growth=0 | outer 0 th=[-4.573, -0.014, -0.209, -0.113, -0.553] b/yr=[0.348, 0.731, -0.267] (unpenalised th=[-4.573, -0.014, -0.209, -0.113, -0.553] b/yr=[0.348, 0.731, -0.267])
+   [rotated_k0] outer 1: th=[-4.209, -0.02, -0.231, -0.126, -0.619] b/yr=[0.361, 1.267, -0.289] lam=(0,0) step=5.36e-01 mean V/V0=0.9293 inner ok 3/7
+   [rotated_k0] outer 2: th=[-4.034, -0.01, -0.22, -0.108, -0.64] b/yr=[0.351, 1.671, -0.235] lam=(0,0) step=4.04e-01 mean V/V0=0.9010 inner ok 5/7
+   [rotated_k0] outer 3: th=[-3.915, 0.005, -0.197, -0.077, -0.637] b/yr=[0.341, 1.99, -0.16] lam=(0,0) step=3.19e-01 mean V/V0=0.8834 inner ok 5/7
+   [rotated_k0] outer 4: th=[-3.818, 0.02, -0.165, -0.041, -0.621] b/yr=[0.337, 2.254, -0.076] lam=(0,0) step=2.64e-01 mean V/V0=0.8697 inner ok 7/7
+   [rotated_k0] outer 5: th=[-3.734, 0.031, -0.13, -0.009, -0.602] b/yr=[0.334, 2.478, 0.014] lam=(0,0) step=2.24e-01 mean V/V0=0.8589 inner ok 7/7
+   [rotated_k0] outer 6: th=[-3.662, 0.039, -0.095, 0.019, -0.582] b/yr=[0.332, 2.668, 0.108] lam=(0,0) step=1.90e-01 mean V/V0=0.8507 inner ok 7/7
+   [rotated_k0] outer 7: th=[-3.601, 0.045, -0.063, 0.044, -0.562] b/yr=[0.331, 2.83, 0.203] lam=(0,0) step=1.62e-01 mean V/V0=0.8435 inner ok 7/7
+   [rotated_k0] outer 8: th=[-3.548, 0.052, -0.034, 0.065, -0.543] b/yr=[0.329, 2.968, 0.298] lam=(0,0) step=1.38e-01 mean V/V0=0.8378 inner ok 7/7
+   [rotated_k0] outer 9: th=[-3.502, 0.058, -0.006, 0.083, -0.524] b/yr=[0.325, 3.086, 0.394] lam=(0,0) step=1.17e-01 mean V/V0=0.8332 inner ok 7/7
+   [rotated_k0] outer 10: th=[-3.461, 0.063, 0.019, 0.098, -0.507] b/yr=[0.321, 3.186, 0.489] lam=(0,0) step=9.99e-02 mean V/V0=0.8292 inner ok 7/7
+   [rotated_k0] outer 11: th=[-3.426, 0.067, 0.042, 0.11, -0.491] b/yr=[0.316, 3.27, 0.583] lam=(0,0) step=9.38e-02 mean V/V0=0.8260 inner ok 7/7
+   [rotated_k0] outer 12: th=[-3.392, 0.07, 0.062, 0.12, -0.476] b/yr=[0.312, 3.342, 0.675] lam=(0,0) step=9.21e-02 mean V/V0=0.8227 inner ok 7/7
+   rotated_k0: th=[-3.392, 0.07, 0.062, 0.12, -0.476] b/yr=[0.312, 3.342, 0.675]  test V/V0: 0155=0.6368 0007=1.2150 0178=1.7962 0047=1.0029 0025=1.4072 0050=1.6239 0022=1.0949
+
+  FOLD 0 model full: train ['0032', '0036', '0037', '0053', '0120', '0124', '0176']
+   [full] ridge (curvature, kappa=0.1) speed=0.0566 growth=0.102 | outer 0 th=[-4.176, 0.039, -0.238, -0.377, 0.06] b/yr=[0.82, -0.125, -0.874] (unpenalised th=[-4.179, 0.112, -0.26, -0.496, 0.126] b/yr=[1.003, 0.099, -1.157])
+   [full] outer 1: th=[-3.901, 0.028, -0.332, -0.506, 0.039] b/yr=[1.191, -0.114, -1.296] lam=(0.0827,0.102) step=4.22e-01 mean V/V0=0.8482 inner ok 3/7

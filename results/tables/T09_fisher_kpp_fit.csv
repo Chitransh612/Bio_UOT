@@ -1,0 +1,5 @@
+fold,mask,K,D_mm2_per_day,r_per_day,train_median_rel_L1,at_grid_edge
+0,roi,1.8521,0.316228,0,1.20075,False
+0,brain,1.8521,0.316228,0,1.2026,False
+1,roi,2.05839,0.01,0,1.29697,False
+1,brain,2.05839,0.01,0,1.29697,False

@@ -1,0 +1,24 @@
+=== Sat Nov  7 09:29:48 2026 stage=positive cohort (14 dated, eligible): ['0007', '0022', '0025', '0032', '0036', '0037', '0047', '0050', '0053', '0120', '0124', '0155', '0176', '0178']  maps=v2-winsor3
+   syn1 0007: dt=83d  mass A=473.7  B_syn=506.0  (real B 664.6)
+   syn1 0032: dt=233d  mass A=316.0  B_syn=720.7  (real B 208.6)
+   syn1 0036: dt=47d  mass A=28.9  B_syn=34.9  (real B 87.2)
+   syn1 0047: dt=203d  mass A=466.1  B_syn=581.7  (real B 694.4)
+   syn1 0124: dt=76d  mass A=555.2  B_syn=726.9  (real B 1194.1)
+   syn1 0155: dt=186d  mass A=203.8  B_syn=406.0  (real B 398.1)
+   [full] ridge (curvature, kappa=0.1) speed=0.599 growth=0.174 | outer 0 th=[-3.545, 0.181, 0.024, -0.02, 0.032] b/yr=[0.943, 0.572, -0.328] (unpenalised th=[-3.571, 0.245, 0.047, -0.019, 0.034] b/yr=[1.003, 0.76, -0.463])
+   [full] outer 1: th=[-3.227, 0.177, -0.025, -0.048, 0.027] b/yr=[1.017, 0.679, -0.202] lam=(1.09,0.178) step=3.18e-01 mean V/V0=0.2872 inner ok 5/6
+   [full] outer 2: th=[-3.124, 0.184, -0.048, -0.063, 0.02] b/yr=[0.99, 0.692, -0.08] lam=(1.29,0.177) step=1.22e-01 mean V/V0=0.2061 inner ok 6/6
+   [full] outer 3: th=[-3.08, 0.191, -0.06, -0.071, 0.014] b/yr=[0.965, 0.688, -0.004] lam=(1.4,0.176) step=7.65e-02 mean V/V0=0.1901 inner ok 6/6
+   [full] outer 4: th=[-3.058, 0.196, -0.067, -0.076, 0.009] b/yr=[0.949, 0.682, 0.04] lam=(1.46,0.175) step=4.38e-02 mean V/V0=0.1856 inner ok 6/6
+   [full] outer 5: th=[-3.046, 0.199, -0.071, -0.079, 0.005] b/yr=[0.939, 0.677, 0.065] lam=(1.49,0.175) step=2.44e-02 mean V/V0=0.1840 inner ok 6/6
+   [full] outer 6: th=[-3.039, 0.202, -0.073, -0.081, 0.002] b/yr=[0.934, 0.675, 0.078] lam=(1.52,0.175) step=1.35e-02 mean V/V0=0.1834 inner ok 6/6
+
+   STRENGTH 1.0 kappa 0.1: lambda=[1.5169883525586045, 0.17508527635524393]  converged=True
+      speed  log_base_speed planted -3.219  recovered -3.039
+      speed            free planted +0.500  recovered +0.202  ratio 0.40
+      speed             cbv planted +0.000  recovered -0.073
+      speed            infl planted +0.000  recovered -0.081
+      speed     free_x_infl planted +0.000  recovered +0.002
+      growth           base planted +1.000/yr recovered +0.934/yr  ratio 0.93
+      growth         supply planted +1.000/yr recovered +0.675/yr  ratio 0.67
+      growth           leak planted +0.000/yr recovered +0.078/yr
