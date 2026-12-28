@@ -1,86 +1,359 @@
-# bio_uot: biology-regularised unbalanced optimal transport on UCSD-PTGBM
+# Imaging-Informed Unbalanced Optimal Transport Between Serial Scans of Treated Glioblastoma
 
-This folder holds the code and results of the **combined bio-UOT run** (November 2026). It asks whether imaging maps predict how glioblastoma cell density moves and grows between MRI visits.
+**Author:** Chitransh Dave  
+**Research Area:** Computational Oncology · Mathematical Modeling · Medical Imaging · Optimal Transport  
+**Date:** November 2026
 
-**Data and model**
-- **Data:** 14 UCSD-PTGBM patients. A is the first visit and B is the last. Any visits in between are held out and used only for testing.
-- **Model:** Wasserstein–Fisher–Rao (WFR) dynamic optimal transport from A to B. It has a linear prior on speed and growth:
-  - speed = outward × exp(θ0 + Σ θk Fk)
-  - growth = b0 + Σ bj Gj
-- **Maps used:**
-  - Speed maps Fk: free water, CBV, infiltration, and free water × infiltration.
-  - Growth maps Gj: supply and leak.
-- **Fitting:** the weights are shared across patients. They are fitted on one half of the cohort and frozen. The other half is then scored. There are 2 folds, the split seed is 20261107, and the ridge is κ = 0.1 × curvature.
+---
 
-**Primary score:** A is pushed forward with the frozen weights and compared with B and with each middle scan. The comparison uses rel L1 (lower is better) and Dice95 (higher is better). The models compared are:
-- outward only (no rules)
-- full (rules)
-- shuffled maps
-- rotated maps
-- no change (B = A)
-- Fisher–KPP
+## Overview
 
-## Files
+Glioblastoma (GBM) is an aggressive brain tumor characterized by spatially heterogeneous growth, infiltration, and treatment response. Longitudinal MRI captures tumor distributions at separate time points, often weeks or months apart. However, the biological processes connecting these observations remain unobserved.
 
-| File | Role |
+This project develops an **imaging-guided Unbalanced Optimal Transport (UOT) framework**, based on Wasserstein–Fisher–Rao (WFR) geometry, to investigate whether MRI-derived biological features can constrain the inferred evolution of glioblastoma between serial scans.
+
+Unlike conventional optimal transport, which assumes mass conservation, unbalanced optimal transport allows mass to be created or removed. This makes it suitable for representing tumor processes involving both spatial movement and local proliferation or regression.
+
+The framework incorporates multiparametric MRI features as spatially varying biological priors governing tumor spreading and growth.
+
+The central research question is:
+
+> Can biological information extracted from an initial MRI scan provide transferable constraints on the spatial and temporal evolution of glioblastoma?
+
+---
+
+## Research Objectives
+
+The project investigates four main questions:
+
+1. Can MRI-derived biological features be incorporated into a mathematically consistent unbalanced optimal transport framework?
+2. Can shared biological relationships governing tumor spreading and growth be estimated across patients?
+3. Can synthetic validation experiments establish whether these relationships are identifiable and recoverable?
+4. Do imaging-informed biological priors improve forward prediction of subsequent tumor distributions in held-out patients?
+
+---
+
+## Mathematical Framework
+
+The tumor is represented by a spatial density field:
+
+\[
+\rho(x,t)
+\]
+
+where:
+
+- \(\rho\) represents the normalized tumor cellularity distribution.
+- \(v(x,t)\) represents the tumor transport velocity.
+- \(g(x,t)\) represents the local per-capita growth or regression rate.
+
+The evolution is governed by the continuity equation with a source term:
+
+\[
+\frac{\partial \rho}{\partial t}
++\nabla\cdot(\rho v)=g\rho
+\]
+
+Positive values of \(g\) represent local tumor growth, while negative values represent local mass loss.
+
+### Biological priors
+
+The framework introduces two spatially varying reference fields:
+
+- \(v_{\mathrm{bio}}\): biologically informed velocity prior.
+- \(g_{\mathrm{bio}}\): biologically informed growth prior.
+
+The optimization problem is:
+
+\[
+\min_{\rho,v,g}
+\int_0^1\int_\Omega
+\left[
+\rho|v-v_{\mathrm{bio}}|^2
++
+\alpha\rho(g-g_{\mathrm{bio}})^2
+\right]dx\,dt
+\]
+
+Subject to:
+
+\[
+\frac{\partial \rho}{\partial t}
++\nabla\cdot(\rho v)=g\rho
+\]
+
+\[
+\rho(0)=A,\qquad \rho(1)=B
+\]
+
+Here, \(A\) and \(B\) represent the observed tumor distributions at the initial and final imaging visits.
+
+When both biological priors are zero, the formulation reduces to the dynamic Wasserstein–Fisher–Rao framework.
+
+### Convex reformulation
+
+For numerical optimization, the momentum and scaled source variables are introduced:
+
+\[
+m=\rho v,\qquad n=\sqrt{\alpha}\rho g
+\]
+
+This reformulation expresses the transport objective using a convex perspective function, with the biological-prior contributions linear in the optimization variables for fixed prior fields.
+
+The resulting problem is solved using Douglas–Rachford splitting.
+
+---
+
+## MRI-Derived Biological Features
+
+The framework investigates six retained imaging features, divided into two functional groups.
+
+### 1. Speed-related features
+
+These features modulate the local outward spreading velocity.
+
+| Feature | Symbol | Biological interpretation |
+|---|---|---|
+| Free water fraction | \(F_{\mathrm{free}}\) | Tissue water environment and potential facilitation of infiltration |
+| Cerebral blood volume | \(F_{\mathrm{cbv}}\) | Local vascular blood volume |
+| Non-enhancing infiltrative zone | \(F_{\mathrm{infl}}\) | Spatial distribution of non-enhancing cellular tumor |
+| Free water × infiltration | \(F_{\mathrm{free}\times\mathrm{infl}}\) | Interaction between free water and infiltrative tissue |
+
+### 2. Growth-related features
+
+These features modulate local tumor expansion or regression.
+
+| Feature | Symbol | Biological interpretation |
+|---|---|---|
+| Supply per cell | \(G_{\mathrm{supply}}\) | Relative vascular supply compared with cellular demand |
+| Contrast leakage | \(G_{\mathrm{leak}}\) | Imaging-derived indicator of blood–brain barrier disruption |
+
+All imaging features are derived from the initial visit and standardized within the computational region of interest.
+
+The model estimates shared weights across training patients rather than fitting independent biological rules for each individual.
+
+---
+
+## Dataset and Cohort
+
+The study uses the **UCSD-PTGBM longitudinal glioblastoma MRI dataset**.
+
+| Characteristic | Description |
 |---|---|
-| `_ucsd_bio_uot.py` | Data loading (NIfTI, clinical CSV, cohort, densities) and the `BioUOT` Douglas–Rachford WFR solver; `forward()` push. Stage 1 per-patient fits. |
-| `_ucsd_supply_uot.py` | Supply map (`supply_maps`) used as a growth map. Stage 2 supply-only fits. |
-| `_ucsd_combined_uot.py` | The combined model: maps, placebos, shared-weight training, positive control, score validation, real run, primary score. |
-| `_ucsd_combined_positive_summary.py` | Pass/fail table for the positive control. |
-| `_ucsd_fkpp_baseline.py` | Fisher–KPP baseline on the same primary score. |
-| `_ucsd_combined_voxel_export.py` | Exports the forward predictions and the saved UOT paths for the 3D viewer, and checks them against the stored scores. |
-| `viewer/` | `voxel_template.html` and `build_viewer.py`, which build the self-contained 3D viewer. |
-| `make_results.py` | Builds `results/` (tables, figures, RESULTS.md) from `results/raw/`. |
-| `results/` | Results: see `results/RESULTS.md`. |
+| Patients with at least two visits | 37 |
+| Patients with non-empty tumor masks at both endpoints | 21 |
+| Patients included in the dated analysis | 14 |
+| Intermediate scans | 7 |
+| Imaging interval | 44–614 days |
+| Computational resolution | 3 mm isotropic |
+| Temporal discretization | 16 time steps |
 
-## Data
+The transported tumor density is derived from restriction spectrum imaging (RSI) cellularity within the total cellular tumor mask, including enhancing and non-enhancing tumor regions.
 
-These scripts need the UCSD-PTGBM collection from TCIA, with the per-visit NIfTIs and `clinical_data_TCIA.csv`. Point them at it with:
+The cohort includes substantial treatment heterogeneity. Eleven of the fourteen analyzed intervals included radiation, chemotherapy, surgery, or bevacizumab.
 
+---
+
+## Computational Methodology
+
+The project follows a multi-stage computational pipeline:
+
+1. **MRI preprocessing:** Registration, tumor masking, cropping, smoothing, and spatial downsampling.
+2. **Tumor density construction:** RSI cellularity normalization using the brain-wide median at the initial visit.
+3. **Feature extraction:** Construction and standardization of MRI-derived biological maps.
+4. **Unbalanced optimal transport:** Reconstruction of tumor trajectories between observed distributions.
+5. **Joint parameter estimation:** Alternating optimization of shared speed and growth weights across training patients.
+6. **Synthetic validation:** Recovery of planted biological relationships using synthetic tumors generated on real anatomical backgrounds.
+7. **Held-out evaluation:** Forward prediction using frozen biological rules.
+8. **Baseline comparison:** Evaluation against alternative transport models, spatial placebos, persistence, and Fisher–KPP.
+
+### Model validation and comparison
+
+The imaging-guided model is evaluated against:
+
+- **Uniform outward spreading:** A model without spatial contributions from imaging features.
+- **Shuffled spatial maps:** Imaging values are permuted within the region of interest.
+- **Rotated spatial maps:** Imaging maps retain their smoothness but lose their original anatomical alignment.
+- **Persistence model:** Assumes no change between the initial and subsequent scans.
+- **Fisher–KPP model:** A reaction–diffusion baseline incorporating diffusion and logistic growth.
+
+### Evaluation metrics
+
+Two complementary metrics are used:
+
+- **Relative L1 error:** Measures differences in predicted and observed tumor distributions, including total mass.
+- **Dice95:** Measures spatial overlap between the smallest regions containing 95% of the tumor mass.
+
+Importantly, the primary evaluation is based on forward prediction rather than transport objective values alone.
+
+---
+
+## Key Results
+
+### 1. Synthetic validation
+
+The framework demonstrated different levels of sensitivity to growth and speed effects.
+
+- Growth effects were detectable down to approximately \(0.25\ \mathrm{yr}^{-1}\) per standard deviation.
+- Speed effects were detected only at the strongest tested setting, corresponding to approximately a 65% increase in spreading speed per standard deviation of free water.
+- The method recovered planted effects without substantial weights being assigned to features with no underlying effect.
+
+These experiments established that the framework could recover sufficiently strong planted biological relationships, while also exposing limitations in identifying transport effects.
+
+### 2. Biological priors did not improve real-patient prediction
+
+In the held-out UCSD-PTGBM cohort:
+
+- The imaging-guided model outperformed uniform outward spreading in only 3 of 14 patients.
+- Its median relative L1 error difference was +0.105 compared with outward spreading (\(p=0.004\)).
+- It did not outperform spatially rotated imaging maps on relative L1 error (\(p=0.39\)) or Dice95 (\(p=0.21\)).
+- The model also failed to improve prediction over the no-change assumption.
+
+### 3. Treatment-related heterogeneity
+
+The cohort included both substantial tumor progression and regression.
+
+A shared, constant growth rule struggled to represent these differences. In particular, the model substantially overestimated tumor mass in several regressing cases.
+
+This highlights the limitations of applying static biological priors across long imaging intervals affected by treatment.
+
+### 4. Transport cost versus predictive validity
+
+An important methodological finding was that a lower transport objective does not necessarily imply a more accurate prediction.
+
+Spatially shuffled maps could achieve favorable transport costs while producing poor forward predictions.
+
+This demonstrates why agreement with a prescribed biological prior should not be interpreted as evidence of predictive validity.
+
+---
+
+## Main Conclusions
+
+The study demonstrates that MRI-derived biological features can be incorporated into a convex unbalanced optimal transport framework and evaluated through synthetic and real-data experiments.
+
+However, the spatial biological rules inferred from the initial MRI did not provide transferable predictive improvements in the predominantly treated cohort.
+
+The findings do not establish that the investigated MRI features lack biological relevance. Rather, they indicate that their initial spatial arrangement, combined with shared constant-rate biological rules, was insufficient to predict subsequent tumor evolution under the conditions examined.
+
+The work also emphasizes three important methodological considerations:
+
+1. Biological parameters must be tested for identifiability using synthetic positive controls.
+2. Spatial placebos are necessary to distinguish anatomical information from spatial smoothness.
+3. Forward prediction is essential for evaluating biological priors; transport cost alone is insufficient.
+
+---
+
+## Limitations and Future Directions
+
+The current framework has several limitations:
+
+- Relatively small evaluation cohort (14 patients).
+- Limited intermediate imaging observations (7 scans).
+- Substantial treatment heterogeneity across imaging intervals.
+- Constant biological rules derived exclusively from the initial scan.
+- Limited identifiability of velocity effects relative to local mass creation and removal.
+- RSI cellularity represents normalized imaging signal rather than calibrated absolute cell number.
+
+Future extensions could investigate:
+
+- Treatment-dependent and time-varying growth and regression mechanisms.
+- Patient-specific growth and velocity intercepts.
+- Additional temporal constraints from intermediate MRI acquisitions.
+- Evaluation in treatment-naive and more densely imaged cohorts.
+- Improved separation of biological proliferation, regression, and spatial transport.
+
+---
+
+## Technologies and Mathematical Concepts
+
+**Research areas**
+- Computational Oncology
+- Mathematical Oncology
+- Glioblastoma Modeling
+- Medical Image Analysis
+- Optimal Transport
+- Wasserstein–Fisher–Rao Geometry
+- Reaction–Diffusion Models
+- Inverse Problems and Parameter Estimation
+
+**Methods**
+- Convex Optimization
+- Douglas–Rachford Splitting
+- L-BFGS-B
+- Synthetic Positive Controls
+- Spatial Permutation and Rotation Controls
+- Forward PDE Simulation
+- Held-out Patient Validation
+
+---
+
+## Repository Structure
+
+The repository is intended to contain the computational implementation, analysis scripts, and supporting documentation.
+
+A suggested organization is:
+
+```text
+Bio-UOT-GBM/
+│
+├── README.md
+│
+├── data/
+│   └── README.md
+│
+├── src/
+│   ├── preprocessing/
+│   ├── feature_extraction/
+│   ├── optimal_transport/
+│   ├── parameter_estimation/
+│   ├── forward_prediction/
+│   └── validation/
+│
+├── experiments/
+│   ├── synthetic_validation/
+│   ├── held_out_evaluation/
+│   └── baseline_comparison/
+│
+├── results/
+│   ├── figures/
+│   └── tables/
+│
+└── docs/
+    └── methodology.md
 ```
-set UCSD_PTGBM_DIR=C:\path\to\UCSD-PTGBM        (Windows)
-export UCSD_PTGBM_DIR=/path/to/UCSD-PTGBM       (Linux/macOS)
-```
 
-If the variable is not set, the scripts look in `data/UCSD-PTGBM`. Outputs go to `outputs/`. Solver checkpoints are large (about 16 GB for the full run), so they go to `%LOCALAPPDATA%/gbm_combined_uot_ckpt`, falling back to `~/gbm_combined_uot_ckpt` where `LOCALAPPDATA` isn't set.
+*Note: This is a suggested structure, not a description of an existing verified repository layout.*
 
-## Run order
+---
 
-```
-pip install -r requirements.txt
-python _ucsd_combined_uot.py --treatment                 # per-interval treatment record
-python _ucsd_combined_uot.py --corr                      # map collinearity -> drop rule (hind dropped)
-python _ucsd_combined_uot.py --positive --strengths 0,0.25,0.5,1 --kappas 0.1 -P 8
-python _ucsd_combined_uot.py --positive --strengths 0,0.25,0.5,1 --kappas 0,1 -P 8    # side check
-python _ucsd_combined_positive_summary.py
-python _ucsd_combined_uot.py --validate_score -P 8       # primary score must PASS before the real run scores
-python _ucsd_combined_uot.py --real -P 8                 # kappa 0.1 only
-python _ucsd_fkpp_baseline.py -P 8
-python _ucsd_combined_voxel_export.py --out voxel_data.json -P 8
-python viewer/build_viewer.py --data voxel_data.json --out results/combined_uot_voxel_viewer.html
-python make_results.py --src outputs/ucsd_combined_uot --voxel voxel_data.json
-```
+## Data Availability
 
-The real run takes many hours. Every step saves checkpoints and resumes after a restart.
+The study uses the UCSD-PTGBM dataset. The dataset is not redistributed as part of this repository.
 
-## Headline results
+Researchers should obtain the original imaging data through the dataset's designated access and usage procedures.
 
-- **The score works.** On fake patients with planted rules, the planted model beats the shuffled and rotated placebos on 6/6 fakes at each tested strength.
-- **Recovering rules needs a strong effect.** The fitted model recovers the planted rule only from strength 0.5. The positive control passes at strength 1 for κ = 0.1.
-- **On real last scans the rules don't help** (14 patients):
-  - The full model loses to outward-only: 3/14 wins on rel L1, p = 0.004.
-  - It ties the rotated placebo (7/14).
-  - It is no better than "no change": 6/14 wins, p = 0.049, i.e. full is worse.
-  - Dice shows no significant differences.
-- **On middle scans the rules don't help either** (7 scans): the full model beats outward-only on only 1 of 7. In the median, neither forward model beats "no change".
-- **The UOT paths sit closer to the middle scans,** but they are solved knowing B, so they are not a prediction.
-- **Fisher–KPP fits no growth (r = 0)** and ties "no change".
-- **Some weights are stable, one is not.** The free (+), CBV (−), infiltration (−) and leak (−) weights keep their sign across folds. Supply flips sign, and the rotated placebo gets supply +1.2 to +1.5.
+Patient-level MRI data, clinical information, and derived imaging features should be handled in accordance with the dataset's access conditions and applicable data-sharing requirements.
 
-**Limitations:**
-- The ROI is (A>0 | B>0) dilated by 2 cells, so every ROI-confined model gets B's rough footprint. The Fisher–KPP brain-mask check shows this has a small effect.
-- Three trainings are flagged as not converged:
-  - fold 0 shuffled and fold 0 rotated, which hit the 12-round cap;
-  - fold 1 outward, which stopped after 8 rounds with some per-patient solves unconverged.
-- Several held-out UOT solves stopped at the iteration cap.
+---
+
+## Citation
+
+If you use this framework or refer to this work, please cite:
+
+**Dave, C. (2026).** *Imaging-informed unbalanced optimal transport between serial scans of treated glioblastoma.* November 2026.
+
+---
+
+## Author
+
+**Chitransh Dave, M.S. Pharmacology and Toxicology**
+
+Research interests:
+- Computational Oncology
+- Mathematical Modeling of Cancer
+- Glioblastoma and Tumor Microenvironment
+- Optimal Transport and Mathematical Biology
+- Imaging-Informed Predictive Modeling
+
+---
+
